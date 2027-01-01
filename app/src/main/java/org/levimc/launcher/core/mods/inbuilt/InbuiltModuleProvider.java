@@ -79,6 +79,9 @@ public final class InbuiltModuleProvider {
         mods.add(create(activity, manager, overlayManager, ModIds.FPS_UNLOCKER,
                 R.string.inbuilt_mod_fps_unlocker, R.string.inbuilt_mod_fps_unlocker_desc,
                 groupName));
+        mods.add(create(activity, manager, overlayManager, ModIds.PING_DISPLAY,
+                R.string.inbuilt_mod_ping_display, R.string.inbuilt_mod_ping_display_desc,
+                groupName));
         mods.add(create(activity, manager, overlayManager, ModIds.CPS_DISPLAY,
                 R.string.inbuilt_mod_cps_display, R.string.inbuilt_mod_cps_display_desc,
                 groupName));
@@ -245,7 +248,8 @@ public final class InbuiltModuleProvider {
         if (!ModIds.CHICK_PET.equals(modId)) {
             if (!ModIds.HOTBAR_SLOT.equals(modId)) {
                 configs.add(config(CFG_OVERLAY_SIZE,
-                        context.getString(ModIds.FPS_DISPLAY.equals(modId) || ModIds.CPS_DISPLAY.equals(modId)
+                        context.getString(ModIds.FPS_DISPLAY.equals(modId) || ModIds.PING_DISPLAY.equals(modId)
+                                || ModIds.CPS_DISPLAY.equals(modId)
                                 ? R.string.mod_config_display_size_dp : R.string.mod_config_overlay_button_size_dp),
                         UnifiedMod.ConfigType.SLIDER_INT,
                         "56", "20", "100",

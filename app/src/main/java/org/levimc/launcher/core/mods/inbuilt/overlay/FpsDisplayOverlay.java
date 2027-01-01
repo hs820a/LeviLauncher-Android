@@ -52,7 +52,14 @@ public class FpsDisplayOverlay {
         }
     };
 
+    private final String modId;
+
     public FpsDisplayOverlay(Activity activity) {
+        this(activity, ModIds.FPS_DISPLAY);
+    }
+
+    protected FpsDisplayOverlay(Activity activity, String modId) {
+        this.modId = modId;
         this.activity = activity;
         this.windowManager = (WindowManager) activity.getSystemService(Activity.WINDOW_SERVICE);
     }
@@ -79,14 +86,12 @@ public class FpsDisplayOverlay {
         pendingShowRunnable = null;
         if (isShowing || activity.isFinishing() || activity.isDestroyed()) return;
 
-        if (!initialized) {
-            initializeNative();
-        }
+        prepare();
 
         try {
             overlayView = LayoutInflater.from(activity).inflate(R.layout.overlay_stats_display, null);
             statsText = overlayView.findViewById(R.id.stats_text);
-            statsText.setText(activity.getString(R.string.mod_overlay_fps_unknown));
+            statsText.setText(activity.getString(unknownTextRes()));
 
             wmParams = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -125,7 +130,7 @@ public class FpsDisplayOverlay {
 
         overlayView = LayoutInflater.from(activity).inflate(R.layout.overlay_stats_display, null);
         statsText = overlayView.findViewById(R.id.stats_text);
-        statsText.setText(activity.getString(R.string.mod_overlay_fps_unknown));
+        statsText.setText(activity.getString(unknownTextRes()));
 
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.WRAP_CONTENT,
@@ -156,19 +161,44 @@ public class FpsDisplayOverlay {
         }
     }
 
+    protected int unknownTextRes() {
+        return R.string.mod_overlay_fps_unknown;
+    }
+
+    protected int valueTextRes() {
+        return R.string.mod_overlay_fps_value;
+    }
+
+    protected void prepare() {
+        if (!initialized) initializeNative();
+    }
+
+    protected void startUpdates() {
+        prepare();
+        handler.post(updateRunnable);
+    }
+
+    protected void stopUpdates() {
+        handler.removeCallbacks(updateRunnable);
+        handler.removeCallbacks(initializeRunnable);
+    }
+
     private void updateDisplay() {
-        if (statsText == null) return;
-        int value = initialized && FpsMod.nativeIsInitialized() ? FpsMod.nativeGetFps() : -1;
-        if (lastDisplayValue == value) return;
+        showValue(initialized && FpsMod.nativeIsInitialized() ? FpsMod.nativeGetFps() : -1);
+    }
+
+    /** Main thread only. A negative value shows the "unknown" text. */
+    protected void showValue(int value) {
+        if (statsText == null || lastDisplayValue == value) return;
         lastDisplayValue = value;
-        statsText.setText(value >= 0 ? activity.getString(R.string.mod_overlay_fps_value, value)
-                : activity.getString(R.string.mod_overlay_fps_unknown));
+        statsText.setText(value >= 0 ? activity.getString(valueTextRes(), value)
+                : activity.getString(unknownTextRes()));
         statsText.post(() -> { if (canUpdate()) clampCurrentPosition(false); });
     }
 
     private void applyOpacity() {
         if (overlayView != null) {
-            int opacity = InbuiltModManager.getInstance(activity).getOverlayOpacity(ModIds.FPS_DISPLAY);
+            int opacity = InbuiltModManager.getInstance(activity).getOverlayOpacity(modId);
             if (overlayView.getBackground() != null) {
                 overlayView.getBackground().mutate().setAlpha((int) (opacity * 2.55f));
             }
@@ -177,7 +207,7 @@ public class FpsDisplayOverlay {
 
     private void applySize() {
         if (statsText != null) {
-            int sizeDp = InbuiltModManager.getInstance(activity).getOverlayButtonSize(ModIds.FPS_DISPLAY);
+            int sizeDp = InbuiltModManager.getInstance(activity).getOverlayButtonSize(modId);
             float scale = sizeDp / 56f;
             statsText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12 * scale);
             
@@ -195,7 +225,7 @@ public class FpsDisplayOverlay {
     }
 
     private void updateLockState() {
-        isLocked = InbuiltModManager.getInstance(activity).isOverlayLocked(ModIds.FPS_DISPLAY);
+        isLocked = InbuiltModManager.getInstance(activity).isOverlayLocked(modId);
     }
 
     private boolean isHudEditorMode = false;
@@ -230,7 +260,7 @@ public class FpsDisplayOverlay {
                 if (isHudEditorMode) {
                     InbuiltOverlayManager manager = InbuiltOverlayManager.getInstance();
                     if (manager != null) {
-                        manager.selectHudEditorDisplay(ModIds.FPS_DISPLAY);
+                        manager.selectHudEditorDisplay(modId);
                     }
                 }
                 initialX = wmParams.x;
@@ -270,7 +300,7 @@ public class FpsDisplayOverlay {
     }
 
     private void savePosition(int x, int y) {
-        InbuiltModManager.getInstance(activity).setOverlayPosition(ModIds.FPS_DISPLAY, x, y);
+        InbuiltModManager.getInstance(activity).setOverlayPosition(modId, x, y);
     }
 
     private boolean handleTouchFallback(View v, MotionEvent event) {
@@ -280,7 +310,7 @@ public class FpsDisplayOverlay {
                 if (isHudEditorMode) {
                     InbuiltOverlayManager manager = InbuiltOverlayManager.getInstance();
                     if (manager != null) {
-                        manager.selectHudEditorDisplay(ModIds.FPS_DISPLAY);
+                        manager.selectHudEditorDisplay(modId);
                     }
                 }
                 initialX = params.leftMargin;
@@ -320,9 +350,8 @@ public class FpsDisplayOverlay {
     }
 
     public void hide() {
-        handler.removeCallbacks(initializeRunnable);
         updatesRunning = false;
-        handler.removeCallbacks(updateRunnable);
+        stopUpdates();
         lastDisplayValue = Integer.MIN_VALUE;
         if (pendingShowRunnable != null) {
             handler.removeCallbacks(pendingShowRunnable);
@@ -330,7 +359,6 @@ public class FpsDisplayOverlay {
         }
         if (!isShowing) return;
         isShowing = false;
-        handler.removeCallbacks(updateRunnable);
         try {
             if (wmParams != null && windowManager != null) {
                 windowManager.removeView(overlayView);
@@ -369,12 +397,10 @@ public class FpsDisplayOverlay {
     private void syncUpdates() {
         if (!canUpdate()) {
             updatesRunning = false;
-            handler.removeCallbacks(updateRunnable);
-            handler.removeCallbacks(initializeRunnable);
+            stopUpdates();
         } else if (!updatesRunning) {
             updatesRunning = true;
-            if (!initialized) initializeNative();
-            handler.post(updateRunnable);
+            startUpdates();
         }
     }
 

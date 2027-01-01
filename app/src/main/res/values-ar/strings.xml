@@ -668,6 +668,8 @@
     <string name="zoom_keybind_tap_to_change">اضغط للتغيير</string>
     <string name="inbuilt_mod_fps_display">عرض FPS</string>
     <string name="inbuilt_mod_fps_display_desc">يعرض عدد الإطارات في الثانية حاليًا</string>
+    <string name="inbuilt_mod_ping_display">عرض Ping</string>
+    <string name="inbuilt_mod_ping_display_desc">يعرض سرعة استجابة الإنترنت ويتحدث كل ثانية</string>
     <string name="inbuilt_mod_fps_unlocker">إلغاء قفل معدل الإطارات</string>
     <string name="inbuilt_mod_fps_unlocker_desc">يتيح تجاوز معدل الإطارات الذي تفرضه المزامنة العمودية.</string>
     <string name="mod_config_target_fps">معدل الإطارات المستهدف (0 = غير محدود)</string>
@@ -756,6 +758,8 @@
     <string name="mod_notification_enabled">تم تفعيل %s</string>
     <string name="mod_overlay_fps_unknown">FPS: --</string>
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
+    <string name="mod_overlay_ping_unknown">Ping: --</string>
+    <string name="mod_overlay_ping_value">Ping: %1$d ms</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">حجم زر التراكب (dp)</string>
     <string name="mod_config_overlay_opacity_percent" formatted="false">عتامة التراكب (%)</string>

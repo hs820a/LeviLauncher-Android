@@ -33,7 +33,8 @@ public class InbuiltOverlayManager {
     private final List<BaseOverlayButton> overlays = new ArrayList<>();
     private static final String[] KEYBIND_MOD_IDS = {
             ModIds.QUICK_DROP, ModIds.CAMERA_PERSPECTIVE, ModIds.TOGGLE_HUD,
-            ModIds.AUTO_SPRINT, ModIds.ZOOM, ModIds.FPS_DISPLAY, ModIds.CPS_DISPLAY,
+            ModIds.AUTO_SPRINT, ModIds.ZOOM, ModIds.FPS_DISPLAY, ModIds.PING_DISPLAY,
+            ModIds.CPS_DISPLAY,
             ModIds.SNAPLOOK, ModIds.VIRTUAL_CURSOR, ModIds.GYRO,
             ModIds.POJAV_CONTROLS, ModIds.HOTBAR_SLOT
     };
@@ -55,6 +56,7 @@ public class InbuiltOverlayManager {
     private SnaplookOverlay snaplookOverlay;
     private GyroOverlay gyroOverlay;
     private FpsDisplayOverlay fpsDisplayOverlay;
+    private PingDisplayOverlay pingDisplayOverlay;
     private CpsDisplayOverlay cpsDisplayOverlay;
     private ModMenuButton modMenuButton;
     private ModMenuOverlay modMenuOverlay;
@@ -180,6 +182,7 @@ public class InbuiltOverlayManager {
         modActiveStates.put(ModIds.CHICK_PET, false);
         modActiveStates.put(ModIds.ZOOM, false);
         modActiveStates.put(ModIds.FPS_DISPLAY, false);
+        modActiveStates.put(ModIds.PING_DISPLAY, false);
         modActiveStates.put(ModIds.FPS_UNLOCKER, false);
         modActiveStates.put(ModIds.CPS_DISPLAY, false);
         modActiveStates.put(ModIds.SNAPLOOK, false);
@@ -195,6 +198,7 @@ public class InbuiltOverlayManager {
         modPositionMap.put(ModIds.AUTO_SPRINT, nextY + SPACING * 4);
         modPositionMap.put(ModIds.ZOOM, nextY + SPACING * 5);
         modPositionMap.put(ModIds.FPS_DISPLAY, nextY + SPACING * 6);
+        modPositionMap.put(ModIds.PING_DISPLAY, nextY + SPACING * 11);
         modPositionMap.put(ModIds.CPS_DISPLAY, nextY + SPACING * 7);
         modPositionMap.put(ModIds.SNAPLOOK, nextY + SPACING * 8);
         modPositionMap.put(ModIds.VIRTUAL_CURSOR, nextY + SPACING * 9);
@@ -217,6 +221,7 @@ public class InbuiltOverlayManager {
         restorePersistedInbuiltModState(manager, ModIds.CHICK_PET);
         restorePersistedInbuiltModState(manager, ModIds.ZOOM);
         restorePersistedInbuiltModState(manager, ModIds.FPS_DISPLAY);
+        restorePersistedInbuiltModState(manager, ModIds.PING_DISPLAY);
         restorePersistedInbuiltModState(manager, ModIds.FPS_UNLOCKER);
         restorePersistedInbuiltModState(manager, ModIds.CPS_DISPLAY);
         restorePersistedInbuiltModState(manager, ModIds.SNAPLOOK);
@@ -355,6 +360,12 @@ public class InbuiltOverlayManager {
                     fpsDisplayOverlay.show(savedX, savedY);
                 }
                 break;
+            case ModIds.PING_DISPLAY:
+                if (pingDisplayOverlay == null) {
+                    pingDisplayOverlay = new PingDisplayOverlay(activity);
+                    pingDisplayOverlay.show(savedX, savedY);
+                }
+                break;
             case ModIds.CPS_DISPLAY:
                 if (cpsDisplayOverlay == null) {
                     cpsDisplayOverlay = new CpsDisplayOverlay(activity);
@@ -433,6 +444,14 @@ public class InbuiltOverlayManager {
             if (fpsDisplayOverlay != null) {
                 fpsDisplayOverlay.hide();
                 fpsDisplayOverlay = null;
+            }
+            return;
+        }
+
+        if (modId.equals(ModIds.PING_DISPLAY)) {
+            if (pingDisplayOverlay != null) {
+                pingDisplayOverlay.hide();
+                pingDisplayOverlay = null;
             }
             return;
         }
@@ -760,6 +779,10 @@ public class InbuiltOverlayManager {
             fpsDisplayOverlay.hide();
             fpsDisplayOverlay = null;
         }
+        if (pingDisplayOverlay != null) {
+            pingDisplayOverlay.hide();
+            pingDisplayOverlay = null;
+        }
         if (cpsDisplayOverlay != null) {
             cpsDisplayOverlay.hide();
             cpsDisplayOverlay = null;
@@ -844,7 +867,8 @@ public class InbuiltOverlayManager {
     }
 
     private void activateKeybindAction(String modId) {
-        if (ModIds.FPS_DISPLAY.equals(modId) || ModIds.CPS_DISPLAY.equals(modId)
+        if (ModIds.FPS_DISPLAY.equals(modId) || ModIds.PING_DISPLAY.equals(modId)
+                || ModIds.CPS_DISPLAY.equals(modId)
                 || ModIds.HOTBAR_SLOT.equals(modId) || ModIds.POJAV_CONTROLS.equals(modId)) {
             boolean enabled = !isModActive(modId);
             InbuiltModManager.getInstance(activity).setInbuiltModEnabled(modId, enabled);
@@ -946,6 +970,9 @@ public class InbuiltOverlayManager {
         if (modId.equals(ModIds.FPS_DISPLAY) && fpsDisplayOverlay != null) {
             fpsDisplayOverlay.applyConfigurationChanges();
         }
+        if (modId.equals(ModIds.PING_DISPLAY) && pingDisplayOverlay != null) {
+            pingDisplayOverlay.applyConfigurationChanges();
+        }
         if (modId.equals(ModIds.CPS_DISPLAY) && cpsDisplayOverlay != null) {
             cpsDisplayOverlay.applyConfigurationChanges();
         }
@@ -965,6 +992,9 @@ public class InbuiltOverlayManager {
         }
         if (fpsDisplayOverlay != null) {
             fpsDisplayOverlay.setHudEditorMode(active);
+        }
+        if (pingDisplayOverlay != null) {
+            pingDisplayOverlay.setHudEditorMode(active);
         }
         if (cpsDisplayOverlay != null) {
             cpsDisplayOverlay.setHudEditorMode(active);
@@ -1053,6 +1083,8 @@ public class InbuiltOverlayManager {
             manager.setOverlayButtonSize(selectedDisplayModId, sizeDp);
             if (selectedDisplayModId.equals(ModIds.FPS_DISPLAY) && fpsDisplayOverlay != null) {
                 fpsDisplayOverlay.applyConfigurationChanges();
+            } else if (selectedDisplayModId.equals(ModIds.PING_DISPLAY) && pingDisplayOverlay != null) {
+                pingDisplayOverlay.applyConfigurationChanges();
             } else if (selectedDisplayModId.equals(ModIds.CPS_DISPLAY) && cpsDisplayOverlay != null) {
                 cpsDisplayOverlay.applyConfigurationChanges();
             }
@@ -1116,6 +1148,10 @@ public class InbuiltOverlayManager {
             manager.setOverlayPosition(ModIds.FPS_DISPLAY, centerX, centerY);
             fpsDisplayOverlay.updatePosition(centerX, centerY);
         }
+        if (pingDisplayOverlay != null) {
+            manager.setOverlayPosition(ModIds.PING_DISPLAY, centerX, centerY);
+            pingDisplayOverlay.updatePosition(centerX, centerY);
+        }
         if (cpsDisplayOverlay != null) {
             manager.setOverlayPosition(ModIds.CPS_DISPLAY, centerX, centerY);
             cpsDisplayOverlay.updatePosition(centerX, centerY);
@@ -1170,6 +1206,7 @@ public class InbuiltOverlayManager {
         activityActive = active;
         if (hudOverlay != null) hudOverlay.setRuntimeActive(active);
         if (fpsDisplayOverlay != null) fpsDisplayOverlay.setRuntimeActive(active);
+        if (pingDisplayOverlay != null) pingDisplayOverlay.setRuntimeActive(active);
         if (cpsDisplayOverlay != null) cpsDisplayOverlay.setRuntimeActive(active);
         if (chickPetOverlay != null) chickPetOverlay.setRuntimeActive(active);
         if (gyroOverlay != null) gyroOverlay.setRuntimeActive(active);
@@ -1227,6 +1264,7 @@ public class InbuiltOverlayManager {
             stateHash = 31L * stateHash + System.identityHashCode(overlay);
         }
         stateHash = 31L * stateHash + (fpsDisplayOverlay == null ? 0L : System.identityHashCode(fpsDisplayOverlay));
+        stateHash = 31L * stateHash + (pingDisplayOverlay == null ? 0L : System.identityHashCode(pingDisplayOverlay));
         stateHash = 31L * stateHash + (cpsDisplayOverlay == null ? 0L : System.identityHashCode(cpsDisplayOverlay));
         stateHash = 31L * stateHash + (chickPetOverlay == null ? 0L : System.identityHashCode(chickPetOverlay));
         stateHash = 31L * stateHash + (modMenuButton == null ? 0L : System.identityHashCode(modMenuButton));
@@ -1286,6 +1324,13 @@ public class InbuiltOverlayManager {
                         ? android.view.View.VISIBLE
                         : android.view.View.GONE;
                 fpsDisplayOverlay.setVisibility(visibility);
+            }
+
+            if (pingDisplayOverlay != null) {
+                int visibility = !hideLauncherOverlays && (inbuiltVisible || manager.isOverlayShowEverywhere(ModIds.PING_DISPLAY))
+                        ? android.view.View.VISIBLE
+                        : android.view.View.GONE;
+                pingDisplayOverlay.setVisibility(visibility);
             }
 
             if (cpsDisplayOverlay != null) {
