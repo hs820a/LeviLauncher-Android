@@ -1,0 +1,21 @@
+# Ak7 - Sa7 File&Code © 2026
+# GitHub deletes a cache that is not read for 7 days. The signing key lives in one, so read it often.
+name: Keep signing key
+
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Read the signing key cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+          fail-on-cache-miss: true

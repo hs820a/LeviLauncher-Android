@@ -27,6 +27,13 @@ jobs:
     needs: validate
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      # Ak7 - Sa7 File&Code © 2026
+      # Certificate every published APK must carry. An APK signed with another key cannot be
+      # installed over the previous one without uninstalling it, which erases its settings.
+      AK7_CERT_SHA256: "721860b29c5be794b5e6cf2d4683f525c4c75bf8ec16d821d6d4cbc5e9291d46"
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -171,6 +178,33 @@ jobs:
           path: ~/.android/debug.keystore
           key: debug-keystore-v1
 
+      - name: Restore the signing key backup
+        env:
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          [ -f ci/ak7-signing.keystore.enc ] && [ -n "${SIGNING_PASSPHRASE:-}" ] || exit 0
+          mkdir -p ~/.android
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -pass env:SIGNING_PASSPHRASE \
+            -in ci/ak7-signing.keystore.enc -out "$RUNNER_TEMP/restored.keystore" \
+            || { echo "::error::SIGNING_PASSPHRASE does not open ci/ak7-signing.keystore.enc"; exit 1; }
+          mv "$RUNNER_TEMP/restored.keystore" ~/.android/debug.keystore
+
+      - name: Check the signing key
+        run: |
+          set -euo pipefail
+          KEYSTORE="$HOME/.android/debug.keystore"
+          if [ ! -f "$KEYSTORE" ]; then
+            echo "::error::The signing key is gone (cache expired and no backup). Not building with a new key: it could not be installed over the current app."
+            exit 1
+          fi
+          SHA=$(keytool -list -v -keystore "$KEYSTORE" -storepass android -alias androiddebugkey \
+            | awk '/SHA256:/{print $2; exit}' | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$SHA" != "$AK7_CERT_SHA256" ]; then
+            echo "::error::Wrong signing key: $SHA"
+            exit 1
+          fi
+
       - name: Grant Execute Permission to gradlew
         run: chmod +x ./gradlew
 
@@ -193,7 +227,10 @@ jobs:
             grep -qx "$f" "$RUNNER_TEMP/apk-files.txt" || { echo "::error::Missing from APK: $f"; exit 1; }
           done
           CERT=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | grep -m1 'SHA-256')
-          echo "::notice::APK verified (native libraries and baseline profile present). $CERT"
+          echo "$CERT" | grep -q "$AK7_CERT_SHA256" || { echo "::error::APK is not signed with the update key. $CERT"; exit 1; }
+          BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$APK" | grep -m1 '^package:')
+          echo "$BADGING" | grep -q "name='org.levimc.launcher'" || { echo "::error::Unexpected package. $BADGING"; exit 1; }
+          echo "::notice::APK verified (libraries, baseline profile, signing key). $BADGING"
 
       - name: App Unit Tests
         run: ./gradlew :app:testDebugUnitTest
@@ -204,6 +241,46 @@ jobs:
         with:
           name: LeviLauncher-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      # The in-app updater reads the latest release of this repository.
+      - name: Publish the update
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          OUT="$RUNNER_TEMP/LeviLauncher-ak7-${GITHUB_RUN_NUMBER}.apk"
+          cp "$APK" "$OUT"
+          TAG="ak7-${GITHUB_RUN_NUMBER}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$OUT" --clobber
+          else
+            gh release create "$TAG" "$OUT" --target "$GITHUB_SHA" --latest \
+              --title "LeviLauncher Ak7 build ${GITHUB_RUN_NUMBER}" \
+              --notes "Installs over the previous Ak7 build and keeps its settings. Ak7 - Sa7 File&Code © 2026"
+          fi
+
+      - name: Back up the signing key
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -f ci/ak7-signing.keystore.enc ]; then exit 0; fi
+          if [ "${#SIGNING_PASSPHRASE}" -lt 20 ]; then
+            echo "::warning::The signing key lives only in the Actions cache. Add the secret SIGNING_PASSPHRASE (20+ characters) and run this workflow to back it up."
+            exit 0
+          fi
+          mkdir -p ci
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -salt -pass env:SIGNING_PASSPHRASE \
+            -in ~/.android/debug.keystore -out ci/ak7-signing.keystore.enc
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/ak7-signing.keystore.enc
+          git commit -m "ci: add the encrypted signing key backup"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Upload R8 mappings
         if: env.HAS_GOOGLE_SERVICES == 'true'

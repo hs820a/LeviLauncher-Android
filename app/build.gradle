@@ -26,22 +26,29 @@ discordApplicationId = new BigInteger(discordApplicationId).toString()
 def discordLargeImage = providers.gradleProperty('discord.large_image')
         .getOrElse(discordProperties.getProperty('large_image', '')).trim()
 
-def getGitTag() {
-    def tag = "unknown"
+// The upstream version: the nearest upstream tag, else the one written in the changelog.
+def ak7VersionName() {
     try {
         def stdout = new ByteArrayOutputStream()
         exec {
-            commandLine 'git', 'describe', '--tags', '--abbrev=0'
+            commandLine 'git', 'describe', '--tags', '--abbrev=0', '--exclude', 'ak7-*'
             standardOutput = stdout
+            errorOutput = new ByteArrayOutputStream()
         }
-        tag = stdout.toString().trim()
-        if (tag.startsWith("v")) {
-            tag = tag.substring(1)
+        def tag = stdout.toString().trim()
+        if (tag) {
+            return tag.startsWith('v') ? tag.substring(1) : tag
         }
     } catch (ignored) {
     }
-    return tag
+    def changelog = new groovy.json.JsonSlurper()
+            .parse(rootProject.file('resources/launcher/changelog.json'), 'UTF-8')
+    def found = changelog.headline =~ /\d+(\.\d+)+/
+    return found ? found[0][0] : '0'
 }
+
+// Number of the CI run that built this APK; the in-app updater compares it with the release tags.
+def ak7Build = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
 
 static def getVersionCodeByTimestamp() {
     def baseDate = Date.parse("yyyy-MM-dd HH:mm:ss", "2025-01-01 00:00:00")
@@ -86,8 +93,9 @@ android {
         minSdkVersion 28
         targetSdkVersion 35
         versionCode getVersionCodeByTimestamp()
-        versionName getGitTag()
+        versionName ak7VersionName()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField 'int', 'AK7_BUILD', "${ak7Build}"
         buildConfigField 'long', 'DISCORD_APPLICATION_ID', "${discordApplicationId}L"
         buildConfigField 'String', 'DISCORD_LARGE_IMAGE', groovy.json.JsonOutput.toJson(discordLargeImage)
         buildConfigField 'boolean', 'SKIP_PLAY_STORE_CHECK', 'false'

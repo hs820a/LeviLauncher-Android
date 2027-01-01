@@ -14,6 +14,7 @@ import androidx.core.content.FileProvider;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.levimc.launcher.BuildConfig;
 import org.levimc.launcher.R;
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
 
@@ -47,21 +48,6 @@ public class GithubReleaseUpdater {
         this.permissionResultLauncher = permissionResultLauncher;
     }
 
-    public static int compareVersion(String a, String b) {
-        a = a.startsWith("v") ? a.substring(1) : a;
-        b = b.startsWith("v") ? b.substring(1) : b;
-        String[] x = a.split("\\.");
-        String[] y = b.split("\\.");
-        int len = Math.max(x.length, y.length);
-        for (int i = 0; i < len; i++) {
-            int vi = i < x.length ? Integer.parseInt(x[i]) : 0;
-            int vj = i < y.length ? Integer.parseInt(y[i]) : 0;
-            if (vi > vj) return 1;
-            if (vi < vj) return -1;
-        }
-        return 0;
-    }
-
     public void checkUpdate() {
         String url = String.format(GITHUB_LATEST_API, owner, repo);
         Request request = new Request.Builder().url(url).build();
@@ -92,7 +78,7 @@ public class GithubReleaseUpdater {
                         return;
                     }
                     String localVersion = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
-                    if (compareVersion(latestVersion, localVersion) > 0) {
+                    if (ReleaseTag.isNewer(latestVersion, BuildConfig.AK7_BUILD)) {
                         showUpdateDialog(latestVersion, downloadUrl);
                     } else {
                         activity.runOnUiThread(() ->
@@ -134,11 +120,10 @@ public class GithubReleaseUpdater {
                         Log.e(TAG, "No APK asset found in release.");
                         return;
                     }
-                    String localVersion = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
                     SharedPreferences prefs = activity.getSharedPreferences("no_update_version", Context.MODE_PRIVATE);
                     String ignoredVersion = prefs.getString(PREF_IGNORED_VERSION, "");
 
-                    if (compareVersion(latestVersion, localVersion) > 0
+                    if (ReleaseTag.isNewer(latestVersion, BuildConfig.AK7_BUILD)
                             && !ignoredVersion.equals(latestVersion)) {
                         showUpdateDialogWithIgnore(latestVersion, downloadUrl);
                     }
