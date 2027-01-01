@@ -166,7 +166,7 @@ jobs:
 
       # Same signing key on every run, so a new APK installs over the previous one.
       - name: Keep the debug keystore
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.android/debug.keystore
           key: debug-keystore-v1
@@ -186,6 +186,19 @@ jobs:
       - name: Build Debug APK Without Firebase Secrets
         if: env.HAS_GOOGLE_SERVICES == 'false'
         run: ./gradlew :app:assembleDebug
+
+      - name: Verify APK contents
+        run: |
+          set -euo pipefail
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          unzip -Z1 "$APK" > "$RUNNER_TEMP/apk-files.txt"
+          for f in lib/arm64-v8a/libgxcore.so lib/arm64-v8a/libpreloader.so \
+                   lib/arm64-v8a/libinbuiltmods.so lib/arm64-v8a/libdiscord_partner_sdk.so \
+                   assets/dexopt/baseline.prof; do
+            grep -qx "$f" "$RUNNER_TEMP/apk-files.txt" || { echo "::error::Missing from APK: $f"; exit 1; }
+          done
+          CERT=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | grep -m1 'SHA-256')
+          echo "::notice::APK verified (native libraries and baseline profile present). $CERT"
 
       - name: App Unit Tests
         run: ./gradlew :app:testDebugUnitTest
