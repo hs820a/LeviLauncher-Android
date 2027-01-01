@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 模组页 -->
-    <string name="mods_get_mods">获取模组</string>
     <string name="mods_subtitle">%1$s · 共 %2$d 个，已启用 %3$d 个</string>
     <string name="mods_subtitle_counts">共 %1$d 个，已启用 %2$d 个</string>
     <string name="mods_only_enabled">仅显示已启用的模组</string>

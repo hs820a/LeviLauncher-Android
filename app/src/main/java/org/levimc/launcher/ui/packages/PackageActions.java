@@ -52,7 +52,7 @@ public final class PackageActions {
 
     // #region Single package
 
-    public static void update(Activity a, GameVersion v, InstalledFragment.Model.Row row, @Nullable Done done) {
+    public static void update(Activity a, GameVersion v, InstalledMods.Model.Row row, @Nullable Done done) {
         Done once = once(done);
         String check = PackageActions.Batch.checkUpdate(row);
         if (!check.isEmpty()) {
@@ -86,7 +86,7 @@ public final class PackageActions {
                 }, () -> once.onDone(false));
     }
 
-    public static void uninstall(Activity a, GameVersion v, InstalledFragment.Model.Row row, @Nullable Done done) {
+    public static void uninstall(Activity a, GameVersion v, InstalledMods.Model.Row row, @Nullable Done done) {
         Done once = once(done);
         if (row.leviLamina) {
             showLeviLaminaManaged(a, v);
@@ -124,7 +124,7 @@ public final class PackageActions {
                 }, () -> once.onDone(false));
     }
 
-    public static void promote(Activity a, GameVersion v, InstalledFragment.Model.Row row, @Nullable Done done) {
+    public static void promote(Activity a, GameVersion v, InstalledMods.Model.Row row, @Nullable Done done) {
         Done once = once(done);
         if (row.leviLamina) {
             showLeviLaminaManaged(a, v);
@@ -147,14 +147,7 @@ public final class PackageActions {
                 }, () -> once.onDone(false));
     }
 
-    public static void openPackage(Activity a, @Nullable GameVersion v, InstalledFragment.Model.Row row) {
-        if (row.identifier == null) {
-            return;
-        }
-        a.startActivity(PackageActivity.intent(a, row.identifier, v));
-    }
-
-    public static void showFiles(Activity a, InstalledFragment.Model.Row row) {
+    public static void showFiles(Activity a, InstalledMods.Model.Row row) {
         StringBuilder b = new StringBuilder();
         b.append(LegacyVariants.displayIdentity(row.pkg.identity)).append(" @ ").append(row.pkg.version).append('\n');
         b.append(row.folders.isEmpty() ? a.getString(R.string.pkg_installed_no_folders)
@@ -185,7 +178,7 @@ public final class PackageActions {
         if (v != null) {
             intent.putExtra("version", v);
         }
-        intent.putExtra(PackagesActivity.Links.EXTRA_TAB, PackagesActivity.Links.TAB_LOADER);
+        intent.putExtra(Links.EXTRA_TAB, Links.TAB_LOADER);
         a.startActivity(intent);
     }
 
@@ -193,11 +186,11 @@ public final class PackageActions {
 
     // #region Batches
 
-    public static void batchUpdate(Activity a, GameVersion v, List<InstalledFragment.Model.Row> selected,
+    public static void batchUpdate(Activity a, GameVersion v, List<InstalledMods.Model.Row> selected,
                                    @Nullable Done done) {
         Done once = once(done);
-        List<InstalledFragment.Model.Row> rows = PackageActions.Batch.distinct(selected);
-        List<InstalledFragment.Model.Row> updatable = PackageActions.Batch.updatable(rows);
+        List<InstalledMods.Model.Row> rows = PackageActions.Batch.distinct(selected);
+        List<InstalledMods.Model.Row> updatable = PackageActions.Batch.updatable(rows);
         if (updatable.isEmpty()) {
             toast(a, a.getString(R.string.pkg_batch_nothing_to_update));
             once.onDone(false);
@@ -208,7 +201,7 @@ public final class PackageActions {
         // Targets without a declared platform are named in the same
         // confirmation (design FINAL DECISIONS 1).
         List<String> unspecified = new ArrayList<>();
-        for (InstalledFragment.Model.Row r : updatable) {
+        for (InstalledMods.Model.Row r : updatable) {
             if (r.targetAvailability(PackageService.rid()) == CatalogModels.Availability.UNKNOWN) {
                 unspecified.add(r.name + " " + r.targetVersion);
             }
@@ -232,10 +225,10 @@ public final class PackageActions {
                 }, () -> once.onDone(false));
     }
 
-    public static void batchUninstall(Activity a, GameVersion v, List<InstalledFragment.Model.Row> selected,
+    public static void batchUninstall(Activity a, GameVersion v, List<InstalledMods.Model.Row> selected,
                                       @Nullable Done done) {
         Done once = once(done);
-        List<InstalledFragment.Model.Row> rows = PackageActions.Batch.distinct(selected);
+        List<InstalledMods.Model.Row> rows = PackageActions.Batch.distinct(selected);
         if (rows.isEmpty()) {
             once.onDone(false);
             return;
@@ -287,7 +280,7 @@ public final class PackageActions {
         // the catalogue in memory: no Android build blocks, an unspecified
         // platform asks first; a version the catalogue does not list is left to the engine.
         Catalog.Result cached = Catalog.get().cached();
-        CatalogModels.Availability availability = InstalledFragment.Model.catalogAvailability(cached == null ? null : cached.index,
+        CatalogModels.Availability availability = InstalledMods.Model.catalogAvailability(cached == null ? null : cached.index,
                 identifier, version, PackageService.rid());
         if (availability == CatalogModels.Availability.UNAVAILABLE) {
             toastError(a, PackageService.ERR_PKG_NO_ANDROID_BUILD, "");
@@ -551,7 +544,7 @@ public final class PackageActions {
     private static void start(Activity a, GameVersion v, int action, String[] methods,
                               TaskSession.FeedbackMode mode, boolean errorConsole, TaskSession.Runner runner,
                               Finished finished) {
-        TaskSession.Options options = TaskSession.Options.builder(PackagesActivity.Instances.targetName(a, v))
+        TaskSession.Options options = TaskSession.Options.builder(Instances.targetName(a, v))
                 .title(action)
                 .methods(methods)
                 .feedbackMode(mode)
@@ -579,7 +572,7 @@ public final class PackageActions {
     }
 
     static String instanceName(@Nullable GameVersion v) {
-        return PackagesActivity.Instances.displayName(v);
+        return Instances.displayName(v);
     }
 
     private static List<String> identities(List<InstalledPackages.Pkg> pkgs) {
@@ -693,9 +686,9 @@ public final class PackageActions {
             }
         }
 
-        public static List<InstalledFragment.Model.Row> updatable(List<InstalledFragment.Model.Row> rows) {
-            List<InstalledFragment.Model.Row> out = new ArrayList<>();
-            for (InstalledFragment.Model.Row r : rows) {
+        public static List<InstalledMods.Model.Row> updatable(List<InstalledMods.Model.Row> rows) {
+            List<InstalledMods.Model.Row> out = new ArrayList<>();
+            for (InstalledMods.Model.Row r : rows) {
                 if (r.canUpdate() && r.identifier != null) {
                     out.add(r);
                 }
@@ -703,30 +696,30 @@ public final class PackageActions {
             return out;
         }
 
-        public static String checkUpdate(InstalledFragment.Model.Row row) {
+        public static String checkUpdate(InstalledMods.Model.Row row) {
             if (row.leviLamina) {
                 return PackageService.ERR_LL_MANAGED_IN_VERSION_SETTINGS;
             }
-            if (row.identifier == null || row.update == InstalledFragment.Model.UpdateState.NO_SOURCE
+            if (row.identifier == null || row.update == InstalledMods.Model.UpdateState.NO_SOURCE
                     || row.targetVersion.isEmpty()) {
                 return PackageService.ERR_NO_UPDATE_SOURCE;
             }
-            if (row.update == InstalledFragment.Model.UpdateState.INCOMPATIBLE) {
+            if (row.update == InstalledMods.Model.UpdateState.INCOMPATIBLE) {
                 return InstallPlanner.BLOCK_NO_COMPATIBLE_LOADER;
             }
-            if (row.update != InstalledFragment.Model.UpdateState.AVAILABLE) {
+            if (row.update != InstalledMods.Model.UpdateState.AVAILABLE) {
                 return PackageService.ERR_ALREADY_LATEST;
             }
             return "";
         }
 
         public static Outcome update(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v,
-                                     List<InstalledFragment.Model.Row> rows) {
+                                     List<InstalledMods.Model.Row> rows) {
             Outcome out = new Outcome();
-            List<InstalledFragment.Model.Row> items = updatable(rows);
+            List<InstalledMods.Model.Row> items = updatable(rows);
             Set<String> handled = new HashSet<>();
             for (int i = 0; i < items.size(); i++) {
-                InstalledFragment.Model.Row row = items.get(i);
+                InstalledMods.Model.Row row = items.get(i);
                 if (tools.isCancelled()) {
                     out.cancelled = true;
                     break;
@@ -742,14 +735,14 @@ public final class PackageActions {
             return out;
         }
 
-        public static Outcome updateOne(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v, InstalledFragment.Model.Row row) {
+        public static Outcome updateOne(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v, InstalledMods.Model.Row row) {
             Outcome out = new Outcome();
             updateItem(tools, texts, v, row, out);
             return out;
         }
 
         private static boolean updateItem(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v,
-                                          InstalledFragment.Model.Row row, Outcome out) {
+                                          InstalledMods.Model.Row row, Outcome out) {
             tools.addLog(TaskSession.LogLevel.INFO, texts.get().getString(R.string.pkg_log_update, row.name));
             String err = checkUpdate(row);
             Cause cause = new Cause(tools.listener());
@@ -761,7 +754,7 @@ public final class PackageActions {
         }
 
         /** Adds row's result to out; false when the batch stops (cancelled). */
-        private static boolean record(TaskSession.Tools tools, InstalledFragment.Model.Row row, String err, String detail, Outcome out) {
+        private static boolean record(TaskSession.Tools tools, InstalledMods.Model.Row row, String err, String detail, Outcome out) {
             if (err.isEmpty()) {
                 out.done.add(row.name);
                 tools.addLog(TaskSession.LogLevel.SUCCESS, row.name + ": ok");
@@ -774,11 +767,11 @@ public final class PackageActions {
         }
 
         public static Outcome uninstall(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v,
-                                        List<InstalledFragment.Model.Row> rows) {
+                                        List<InstalledMods.Model.Row> rows) {
             Outcome out = new Outcome();
             Set<String> handled = new HashSet<>();
             for (int i = 0; i < rows.size(); i++) {
-                InstalledFragment.Model.Row row = rows.get(i);
+                InstalledMods.Model.Row row = rows.get(i);
                 if (tools.isCancelled()) {
                     out.cancelled = true;
                     break;
@@ -794,7 +787,7 @@ public final class PackageActions {
             return out;
         }
 
-        public static Outcome uninstallOne(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v, InstalledFragment.Model.Row row) {
+        public static Outcome uninstallOne(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v, InstalledMods.Model.Row row) {
             Outcome out = new Outcome();
             uninstallItem(tools, texts, v, row, out);
             return out;
@@ -802,7 +795,7 @@ public final class PackageActions {
 
         /** Uninstalls row; the engine refuses a dependency (ERR_PACKAGE_REQUIRED_BY_DEPENDENTS). */
         private static boolean uninstallItem(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v,
-                                             InstalledFragment.Model.Row row, Outcome out) {
+                                             InstalledMods.Model.Row row, Outcome out) {
             if (row.leviLamina) {
                 return record(tools, row, PackageService.ERR_LL_MANAGED_IN_VERSION_SETTINGS, "", out);
             }
@@ -828,7 +821,7 @@ public final class PackageActions {
         }
 
         /** Marks a dependency as installed by the user: its recorded source installed again at its version. */
-        public static String promote(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v, InstalledFragment.Model.Row row) {
+        public static String promote(TaskSession.Tools tools, Supplier<Context> texts, GameVersion v, InstalledMods.Model.Row row) {
             if (row.leviLamina) {
                 return PackageService.ERR_LL_MANAGED_IN_VERSION_SETTINGS;
             }
@@ -854,10 +847,10 @@ public final class PackageActions {
             return identity + "@" + version;
         }
 
-        public static List<InstalledFragment.Model.Row> distinct(List<InstalledFragment.Model.Row> rows) {
-            List<InstalledFragment.Model.Row> out = new ArrayList<>();
+        public static List<InstalledMods.Model.Row> distinct(List<InstalledMods.Model.Row> rows) {
+            List<InstalledMods.Model.Row> out = new ArrayList<>();
             Set<String> seen = new HashSet<>();
-            for (InstalledFragment.Model.Row r : rows) {
+            for (InstalledMods.Model.Row r : rows) {
                 if (seen.add(PackageService.key(r.pkg.identity))) {
                     out.add(r);
                 }

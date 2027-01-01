@@ -105,76 +105,23 @@
 
     <!-- Browse and package screens (PackagesActivity, BrowseFragment, PackageActivity, InstallDialog) -->
     <string name="pkg_title_mods">LeviMC</string>
-    <string name="pkg_tab_browse">浏览</string>
-    <string name="pkg_tab_installed">已安装</string>
-    <string name="pkg_tab_details">详情</string>
-    <string name="pkg_tab_versions">版本</string>
-    <string name="pkg_target_label">实例</string>
-    <string name="pkg_target_none">无实例</string>
-    <string name="pkg_target_value">%1$s（%2$s）</string>
-    <string name="pkg_target_select_title">选择实例</string>
-    <string name="pkg_search_hint">搜索资源…</string>
-    <string name="pkg_search">搜索</string>
     <string name="pkg_refresh">刷新</string>
-    <string name="pkg_retry">重试</string>
-    <string name="pkg_back">返回</string>
     <string name="pkg_unknown">未知</string>
-    <string name="pkg_none">无</string>
     <string name="pkg_checking">正在检查…</string>
-    <string name="pkg_game_version_label">游戏版本</string>
-    <string name="pkg_game_all_versions">全部游戏版本</string>
-    <string name="pkg_ll_version_label">LeviLamina 版本</string>
-    <string name="pkg_ll_all_versions">全部 LeviLamina 版本</string>
-    <string name="pkg_sort_by">排序</string>
-    <string name="pkg_sort_relevance">相关性</string>
-    <string name="pkg_sort_popularity">热度</string>
-    <string name="pkg_sort_updated">最近更新</string>
-    <string name="pkg_sort_newest">最新发布</string>
     <string name="pkg_license_permissive">宽松</string>
     <string name="pkg_license_weak_copyleft">弱著佐权</string>
     <string name="pkg_license_copyleft">著佐权</string>
     <string name="pkg_license_other">其他</string>
     <string name="pkg_license_none">无许可证</string>
-    <string name="pkg_mapping_unavailable_hint">暂时无法获取 LeviLamina 版本信息，已关闭 LeviLamina 版本筛选以免匹配错误。</string>
 
     <!-- Filters (the levimc.org catalogue's groups: tags, license, dependencies, author) -->
-    <string name="pkg_filters">筛选</string>
-    <string name="pkg_filters_count">筛选（%1$d）</string>
-    <string name="pkg_filters_clear_all">清除全部筛选</string>
-    <plurals name="pkg_filters_show_results">
-        <item quantity="other">显示 %d 个结果</item>
-    </plurals>
-    <string name="pkg_filters_category">类别</string>
-    <string name="pkg_category_mod">模组</string>
-    <string name="pkg_category_modpack">整合包</string>
-    <string name="pkg_modpack_mark">整合包</string>
-    <string name="pkg_filters_tags">标签</string>
-    <string name="pkg_filters_other_tags">其他标签</string>
-    <string name="pkg_filters_tags_hint">点按标签以包含，再次点按以排除，第三次点按取消。</string>
-    <string name="pkg_filters_license">许可证</string>
-    <string name="pkg_filters_license_ids">%1$s许可证</string>
-    <string name="pkg_filters_dependencies">依赖</string>
-    <string name="pkg_filters_author">作者</string>
-    <string name="pkg_filters_none">暂无选项</string>
-    <string name="pkg_filter_option_count">%1$s（%2$d）</string>
-    <string name="pkg_filter_not">排除 %1$s</string>
-    <string name="pkg_filter_depends_on">依赖 %1$s</string>
-    <string name="pkg_filter_remove">移除筛选：%1$s</string>
-    <string name="pkg_empty_filters">没有符合这些筛选条件的资源。</string>
-    <string name="pkg_catalog_load_failed">无法加载资源列表，请检查网络后重试。</string>
-    <string name="pkg_catalog_stale">正在显示 %1$s 保存的资源列表，最新列表加载失败。</string>
-    <string name="pkg_no_results">没有匹配的资源。</string>
     <string name="pkg_badge_android">支持 Android</string>
     <string name="pkg_badge_unspecified">未声明平台</string>
     <string name="pkg_badge_no_android">无 Android 版本</string>
-    <string name="pkg_by_author">作者：%1$s</string>
-    <string name="pkg_open_owner">在 GitHub 上打开 %1$s</string>
-    <string name="pkg_more_by_owner">%1$s 的更多资源</string>
     <string name="pkg_content_locale">zh-CN</string>
     <string name="pkg_more_tags">+%1$d</string>
     <string name="pkg_more_tags_description">另外 %1$d 项：%2$s</string>
     <string name="pkg_license_value">%1$s（%2$s）</string>
-    <string name="pkg_license_label">许可证：%1$s</string>
     <string name="pkg_updated">更新于 %1$s</string>
     <string name="pkg_heat_description">热度 %1$s</string>
     <!-- Relative times of list rows, as Intl.RelativeTimeFormat(numeric: "auto") words them -->
@@ -202,70 +149,13 @@
     <plurals name="time_ago_years">
         <item quantity="other">%d年前</item>
     </plurals>
-    <string name="pkg_no_description">暂无简介</string>
-    <string name="pkg_view_details">查看 %1$s 的详情</string>
-    <string name="pkg_open_project">打开项目主页</string>
-    <string name="pkg_page_prev">上一页</string>
-    <string name="pkg_page_next">下一页</string>
 
     <!-- Developer guide -->
-    <string name="pkg_guide_open">开发者指南</string>
-    <string name="pkg_guide_title">LeviMC开发者指南</string>
-    <string name="pkg_guide_description">如果你希望自己的资源出现在LeviMC中，请按照文档在仓库中提供 lip.toml 并发布。</string>
-    <string name="pkg_guide_manifest_hint">这个弹窗只提供面向开发者的快速说明。字段命名、必填项、示例与校验细则请以官方文档为准。</string>
-    <string name="pkg_guide_variant_hint">只有当包最新版本的 lip.toml 中有在本设备平台的客户端上运行的条目（side = \"client\" 且 platform = \"android-arm64\"）时，启动器才会收录它。客户端条目全部面向其他平台（如 \"win-x64\"）的包不会被收录。启动器优先安装名为 \"client\" 的变体，其次是默认变体 \"\"，再按字母顺序选择其他变体。</string>
-    <string name="pkg_guide_android_hint">旧版本同样如此：只有 lip.toml 中有本设备平台的客户端条目的版本才能安装。面向其他平台的条目无法在此安装。</string>
-    <string name="pkg_guide_docs">查看完整规范</string>
-    <string name="pkg_guide_close">关闭</string>
 
     <!-- Package page -->
-    <string name="pkg_install">安装</string>
-    <string name="pkg_project_page">项目主页</string>
-    <string name="pkg_share">分享</string>
-    <string name="pkg_share_title">分享资源</string>
-    <string name="pkg_identifier">资源 ID：%1$s</string>
-    <string name="pkg_identifier_copied">已复制资源 ID</string>
-    <string name="pkg_package_load_failed">加载失败</string>
-    <string name="pkg_package_empty">暂无数据</string>
-    <string name="pkg_variant_label">变体</string>
-    <string name="pkg_variant_hint">大多数包只有一个变体，除非作者另有说明，保持默认即可</string>
-    <string name="pkg_variant_default">默认</string>
-    <string name="pkg_group_minecraft">Minecraft %1$s</string>
-    <string name="pkg_game_versions_unrestricted">无游戏版本限制</string>
-    <string name="pkg_game_versions_loading">加载中</string>
-    <string name="pkg_game_versions_unknown">未找到匹配的游戏版本</string>
-    <string name="pkg_game_versions_unavailable">兼容性未知</string>
-    <string name="pkg_ll_ranges">LeviLamina %1$s</string>
-    <string name="pkg_file_title">%1$s %2$s</string>
-    <plurals name="pkg_n_versions">
-        <item quantity="other">%d 个版本</item>
-    </plurals>
-    <plurals name="pkg_n_dependencies">
-        <item quantity="other">%d 个依赖</item>
-    </plurals>
-    <string name="pkg_install_no_instances">请先安装或创建一个实例，再安装包。</string>
 
     <!-- Install dialog -->
-    <string name="pkg_install_dialog_title">选择目标实例</string>
-    <string name="pkg_install_dialog_body">请选择要安装到的游戏实例：</string>
-    <string name="pkg_field_variant">变体</string>
-    <string name="pkg_field_version">将安装的版本</string>
-    <string name="pkg_field_installed">当前已安装版本</string>
-    <string name="pkg_field_game">游戏版本</string>
-    <string name="pkg_field_availability">可用性</string>
-    <string name="pkg_checking_installed">正在检查当前已安装版本…</string>
-    <string name="pkg_installed_as_dependency">%1$s（依赖）</string>
-    <string name="pkg_game_resolved">%1$s（LeviLamina 数据库：%2$s）</string>
-    <string name="pkg_notice_checking_ll">正在检查 LeviLamina 状态…</string>
-    <string name="pkg_notice_mapping_unavailable">暂时无法确认 LeviLamina 与游戏版本的兼容关系，已阻止本次安装以免装错包。</string>
-    <string name="pkg_notice_ll_missing">该实例尚未安装 LeviLamina。点击“前往加载器”会打开实例设置中的加载器部分，请先在那里安装 LeviLamina。</string>
-    <string name="pkg_notice_ll_incompatible">已安装的 LeviLamina 版本 %1$s 与此包不兼容，请先手动调整 LeviLamina。</string>
-    <string name="pkg_notice_game_incompatible">版本 %1$s 与游戏版本 %2$s 不兼容。</string>
-    <string name="pkg_file_title_modpack">%1$s · 整合包</string>
-    <string name="pkg_notice_new_instance">%1$s 可在 Minecraft %2$s + LeviLamina %3$s 上运行，可以为它新建一个该游戏版本的实例。</string>
-    <string name="pkg_notice_new_instance_game">%1$s 可在 Minecraft %2$s 上运行，可以为它新建一个该游戏版本的实例。</string>
     <string name="pkg_notice_new_instance_sign_in">下载游戏需要登录 Google Play。</string>
-    <string name="pkg_action_new_instance">新建 Minecraft %1$s 实例</string>
     <string name="pkg_new_instance_sign_in_redirect">请在下载页登录 Google Play 以下载游戏，然后重试。</string>
     <string name="pkg_new_instance_title">为整合包准备 Minecraft %1$s</string>
     <string name="pkg_new_instance_downloading">正在下载游戏…</string>
@@ -273,70 +163,28 @@
     <string name="pkg_new_instance_failed">无法创建实例：%1$s</string>
     <string name="pkg_new_instance_done">已创建实例 %1$s 并在其中安装了整合包。</string>
     <string name="pkg_new_instance_package_failed">已创建实例 %1$s，但在其中安装失败：%2$s</string>
-    <string name="pkg_notice_no_android_build">此版本没有 Android 版本：它只为 %1$s 发布。</string>
-    <string name="pkg_notice_platform_unspecified">此版本没有声明平台，可能包含在 Android 上无法使用的仅限 Windows 的文件。</string>
-    <string name="pkg_notice_package_state_failed">无法读取已安装版本：%1$s</string>
     <string name="pkg_notice_task_running">此实例上正在进行包操作。</string>
     <string name="pkg_action_install">安装</string>
     <string name="pkg_action_reinstall">重装</string>
     <string name="pkg_action_upgrade">升级</string>
     <string name="pkg_action_downgrade">降级</string>
     <string name="pkg_action_promote">标记为手动安装</string>
-    <string name="pkg_action_go_to_loader">前往加载器</string>
     <string name="pkg_confirm_install_title">确认安装</string>
     <string name="pkg_confirm_unspecified_platform">%1$s %2$s 没有声明平台，可能只为 Windows 构建，在 Android 上可能无法加载。仍要安装吗？</string>
     <string name="pkg_confirm_install_anyway">仍然安装</string>
-    <string name="pkg_confirm_downgrade">确定要在 %4$s 上将 %1$s 从 %2$s 降级到 %3$s 吗？</string>
     <string name="pkg_install_success">安装成功</string>
     <string name="pkg_upgrade_success">升级成功</string>
     <string name="pkg_downgrade_success">降级成功</string>
     <string name="pkg_reinstall_success">重装成功</string>
     <string name="pkg_promote_success">已将该包标记为手动安装</string>
-    <string name="pkg_ll_missing_redirect">未检测到 LeviLamina，正在打开实例设置的加载器部分。</string>
 
     <!-- Installed tab, package actions and mod screens (InstalledFragment, PackageActions, ModDetailActivity, ModsAdapter) -->
     <string name="pkg_err_local_source_failed">无法读取或复制所选的包</string>
-    <string name="pkg_installed_search_hint">搜索已安装的包…</string>
-    <string name="pkg_installed_install_file">从文件安装</string>
-    <string name="pkg_installed_install_id">按标识符安装</string>
-    <string name="pkg_installed_filter_all">全部</string>
-    <string name="pkg_installed_filter_explicit">手动安装</string>
-    <string name="pkg_installed_filter_dependency">依赖</string>
-    <string name="pkg_installed_only_enabled">仅已启用</string>
-    <string name="pkg_installed_selected">已选择 %1$d 项</string>
-    <string name="pkg_installed_select_all">全选</string>
-    <string name="pkg_installed_update_selected">更新所选</string>
-    <string name="pkg_installed_uninstall_selected">卸载所选</string>
-    <string name="pkg_installed_selection_done">完成</string>
-    <string name="pkg_installed_select_hint">长按包可进行多选。</string>
-    <string name="pkg_installed_empty">该实例尚未安装任何包。</string>
-    <string name="pkg_installed_no_match">没有匹配的已安装包。</string>
-    <string name="pkg_installed_no_target">请选择一个实例以查看其中的包。</string>
-    <string name="pkg_installed_load_failed">无法读取该实例的包：%1$s</string>
-    <string name="pkg_installed_catalog_loading">本地包已加载，正在获取在线信息…</string>
-    <string name="pkg_installed_catalog_unavailable">暂时无法获取在线信息，当前仅显示本地包。</string>
-    <plurals name="pkg_installed_summary">
-        <item quantity="other">共 %1$d 个包，其中 %2$d 个为手动安装 · %3$s</item>
-    </plurals>
-    <string name="pkg_installed_explicit">手动安装</string>
     <string name="pkg_installed_dependency">依赖</string>
-    <string name="pkg_installed_local">本地文件</string>
-    <string name="pkg_installed_identity_version">%1$s · v%2$s</string>
-    <string name="pkg_installed_includes">包含：%1$s</string>
-    <string name="pkg_installed_includes_more">包含：%1$s（+%2$d）</string>
     <string name="pkg_installed_no_folders">没有模组目录</string>
-    <string name="pkg_installed_not_loadable">已安装 — 不是可加载的 Android 模组</string>
-    <string name="pkg_installed_required_by">被依赖于：%1$s</string>
     <string name="pkg_installed_update_available">更新到 %1$s</string>
-    <string name="pkg_installed_update_latest">已是最新</string>
-    <string name="pkg_installed_update_incompatible">%1$s：与 LeviLamina 不兼容</string>
-    <string name="pkg_installed_no_update_source">没有可用的更新源</string>
-    <string name="pkg_installed_ll_managed">在加载器设置中管理</string>
-    <string name="pkg_installed_actions">%1$s 的操作</string>
     <string name="pkg_menu_update">更新</string>
     <string name="pkg_menu_uninstall">卸载</string>
-    <string name="pkg_menu_open_package">打开包详情</string>
-    <string name="pkg_menu_show_files">查看文件</string>
     <string name="pkg_menu_loader">加载器设置</string>
     <string name="pkg_confirm_update_body">确定要为实例 %3$s 将 %1$s 更新到 %2$s 吗？</string>
     <string name="pkg_confirm_promote_body">确定要在实例 %3$s 中将 %1$s %2$s 标记为手动安装吗？之后即使没有其他包需要它，它也会保留。</string>
@@ -387,17 +235,6 @@
     <string name="pkg_log_kept_user_data">%1$s：保留了 %2$s，其中仍有模组自己的数据（配置或存档）</string>
     <string name="pkg_log_install_pkg">安装目标包</string>
     <string name="pkg_log_fallback_delete">该目录不属于任何包，改为直接删除</string>
-    <string name="pkg_install_file_title">从文件安装</string>
-    <string name="pkg_install_file_body">选择一个包：ZIP 压缩包，或包含 tooth.json（或 lip.toml）的文件夹。启动器会保留一份副本，以便之后从中更新该包。</string>
-    <string name="pkg_install_file_zip">ZIP 压缩包</string>
-    <string name="pkg_install_file_folder">文件夹</string>
-    <string name="pkg_install_id_title">按标识符安装</string>
-    <string name="pkg_install_id_body">请输入 owner/repo@版本 形式的包（其他变体请在 @ 前加上 #变体），其他仓库如 gitee.com/owner/repo@版本，或 ZIP 压缩包的 https:// 链接。</string>
-    <string name="pkg_install_id_hint">owner/repo@1.0.0</string>
-    <string name="pkg_install_id_version_hint">需要指定版本。可打开包详情页选择版本。</string>
-    <string name="pkg_install_id_invalid">这不是有效的包标识符、仓库或 https:// ZIP 链接。</string>
-    <string name="pkg_install_id_ready">将把 %1$s 安装到 %2$s。</string>
-    <string name="pkg_install_id_open_page">打开包详情页</string>
     <string name="pkg_mod_managed">由包管理器管理：%1$s@%2$s</string>
     <string name="pkg_mod_badge">包</string>
 

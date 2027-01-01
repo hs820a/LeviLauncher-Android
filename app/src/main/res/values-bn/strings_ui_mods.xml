@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Mods page -->
-    <string name="mods_get_mods">মড সংগ্রহ করুন</string>
     <string name="mods_subtitle">%1$s · মড: %2$d · চালু: %3$d</string>
     <string name="mods_subtitle_counts">মড: %1$d · চালু: %2$d</string>
     <string name="mods_only_enabled">শুধু চালু মড দেখান</string>

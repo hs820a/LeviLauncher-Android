@@ -41,7 +41,6 @@
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                             <com.google.android.material.button.MaterialButton android:id="@+id/pkg_update_button" style="@style/Widget.Levi.Button.Primary" android:layout_width="wrap_content" android:layout_height="36dp" android:minHeight="36dp" android:text="@string/pkg_menu_update" android:textSize="12sp" android:paddingStart="12dp" android:paddingEnd="12dp" android:visibility="gone" />
                             <com.google.android.material.button.MaterialButton android:id="@+id/pkg_promote_button" style="@style/Widget.Levi.Button.Secondary" android:layout_width="wrap_content" android:layout_height="36dp" android:minHeight="36dp" android:text="@string/pkg_action_promote" android:textSize="12sp" android:paddingStart="12dp" android:paddingEnd="12dp" android:visibility="gone" android:layout_marginStart="6dp" />
-                            <com.google.android.material.button.MaterialButton android:id="@+id/pkg_open_package_button" style="@style/Widget.Levi.Button.Secondary" android:layout_width="wrap_content" android:layout_height="36dp" android:minHeight="36dp" android:text="@string/pkg_menu_open_package" android:textSize="12sp" android:paddingStart="12dp" android:paddingEnd="12dp" android:visibility="gone" android:layout_marginStart="6dp" />
                         </LinearLayout>
                     </HorizontalScrollView>
                 </LinearLayout>

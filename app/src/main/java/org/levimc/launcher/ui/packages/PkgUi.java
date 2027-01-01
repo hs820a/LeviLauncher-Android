@@ -295,17 +295,6 @@ final class PkgUi {
         openUrl(ctx, url);
     }
 
-    static int noticeColor(Context ctx, InstallDialog.Model.Level level) {
-        switch (level) {
-            case ERROR:
-                return ctx.getColor(R.color.error);
-            case WARNING:
-                return ctx.getColor(R.color.pkg_log_warning);
-            default:
-                return ctx.getColor(R.color.text_secondary);
-        }
-    }
-
     public final static class ErrorText {
         private static final Map<String, Integer> CODES;
 

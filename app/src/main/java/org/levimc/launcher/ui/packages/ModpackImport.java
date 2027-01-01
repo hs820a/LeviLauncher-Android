@@ -167,7 +167,7 @@ public final class ModpackImport {
     }
 
     private static void chooseInstance(Activity a, Read r) {
-        List<GameVersion> all = PackagesActivity.Instances.all(a);
+        List<GameVersion> all = Instances.all(a);
         if (all.isEmpty()) {
             new CustomAlertDialog(a)
                     .setTitleText(a.getString(R.string.pkg_modpack_import_title))
@@ -177,7 +177,7 @@ public final class ModpackImport {
             return;
         }
         String[] names = new String[all.size()];
-        for (int i = 0; i < all.size(); i++) names[i] = PackagesActivity.Instances.displayName(all.get(i));
+        for (int i = 0; i < all.size(); i++) names[i] = Instances.displayName(all.get(i));
         String path = r.file.getAbsolutePath();
         new CustomAlertDialog(a)
                 .setTitleText(a.getString(R.string.pkg_modpack_import_choose_title, title(r.info)))

@@ -46,11 +46,6 @@
     <init>();
 }
 
--keep class org.levimc.launcher.core.curseforge.models.** {
-    !static !transient <fields>;
-    <init>();
-}
-
 -keep class org.levimc.launcher.core.news.NewsFeed {
     !static !transient <fields>;
     <init>();

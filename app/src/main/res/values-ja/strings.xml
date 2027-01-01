@@ -840,15 +840,6 @@
     <string name="quick_launch">クイック起動</string>
     <string name="quick_launch_menu_subtitle">URI アクションで起動</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">コンテンツを閲覧してダウンロード</string>
-    <string name="curseforge_search_hint">コンテンツを検索…</string>
-    <string name="curseforge_download">ダウンロード</string>
-    <string name="curseforge_downloading">ダウンロード中…</string>
-    <string name="curseforge_importing">インポート中…</string>
-    <string name="curseforge_download_failed">ダウンロード失敗</string>
-    <string name="curseforge_available_files">利用可能なファイル</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">起動</string>
@@ -895,7 +886,6 @@
         <item>クイック起動を使用すると、ゲームを開かずに直接サーバーに接続できます。</item>
         <item>コンテンツ管理ページから .mcworld、.mcpack、.mcaddon ファイルをインポートできます。</item>
         <item>ランチャー内で複数の Xbox アカウントを管理し、シームレスに切り替えます。</item>
-        <item>CurseForge からコミュニティコンテンツを直接ダウンロードできます。</item>
         <item>外部の SO モジュールをロードして、Minecraft の機能とパフォーマンスを向上させます。</item>
         <item>アニメーションGIFもランチャーの壁紙として使用できます。</item>
         <item>インスタンスのアイコンは、そのインスタンスの設定で変更できます。</item>
@@ -924,22 +914,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">閉じる</string>
-    <string name="previous">前へ</string>
-    <string name="next">次へ</string>
     <string name="visible">表示</string>
     <string name="tutorial">チュートリアル</string>
     <string name="apply">適用</string>
     <string name="sort">並べ替え</string>
-    <string name="website">Web サイト</string>
-    <string name="description">説明</string>
     <string name="category">カテゴリ</string>
     <string name="maintainer">メンテナー</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">日時: %1$s</string>
-    <string name="pagination_page_of">%1$d / %2$s ページ</string>
-    <string name="pagination_page_one">1 ページ</string>
     <string name="logcat_filter_all">すべて</string>
     <string name="invalid_color_format">色の形式が無効です</string>
     <string name="world_directory_not_found">ワールドディレクトリが見つかりません</string>
@@ -949,11 +933,7 @@
     <string name="invalid_world_path">ワールドのパスが無効です</string>
     <string name="invalid_worlds_directory">ワールドディレクトリが無効です</string>
     <string name="cannot_open_link">リンクを開けません: %1$s</string>
-    <string name="no_files_found">ファイルが見つかりません</string>
-    <string name="failed_to_load_files">ファイルの読み込みに失敗しました: %1$s</string>
-    <string name="no_website_link_available">Web サイトのリンクがありません</string>
     <string name="sort_label_format">並べ替え: %1$s</string>
-    <string name="error_message_format">エラー: %1$s</string>
     <string name="world_name_placeholder">ワールド名</string>
     <string name="world_game_mode_survival_placeholder">ゲームモード: サバイバル</string>
     <string name="world_size_placeholder">サイズ: 15.2 MB</string>

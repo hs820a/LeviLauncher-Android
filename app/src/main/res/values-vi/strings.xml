@@ -839,15 +839,6 @@
     <string name="quick_launch">Khởi chạy nhanh</string>
     <string name="quick_launch_menu_subtitle">Khởi chạy với các hành động URI</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">Duyệt và tải xuống nội dung</string>
-    <string name="curseforge_search_hint">Tìm kiếm nội dung…</string>
-    <string name="curseforge_download">Tải xuống</string>
-    <string name="curseforge_downloading">Đang tải xuống…</string>
-    <string name="curseforge_importing">Đang nhập…</string>
-    <string name="curseforge_download_failed">Tải xuống thất bại</string>
-    <string name="curseforge_available_files">Các tệp có sẵn</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">Khởi chạy</string>
@@ -894,7 +885,6 @@
         <item>Sử dụng chức năng Khởi chạy nhanh để kết nối trực tiếp với máy chủ mà không cần mở trò chơi trước.</item>
         <item>Bạn có thể nhập các file .mcworld, .mcpack và .mcaddon từ trang Quản lý nội dung.</item>
         <item>Quản lý nhiều tài khoản Xbox ngay trong trình khởi chạy và chuyển đổi giữa chúng một cách liền mạch.</item>
-        <item>CurseForge cho phép bạn duyệt và tải xuống nội dung do cộng đồng trực tiếp thực hiện.</item>
         <item>Nhập các bản mod để mở rộng hoặc nâng cao các tính năng và hiệu năng của Minecraft.</item>
         <item>Bạn cũng có thể dùng GIF động làm hình nền trình khởi chạy.</item>
         <item>Đổi biểu tượng của bản cài trong phần cài đặt của bản đó.</item>
@@ -923,22 +913,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">Đóng</string>
-    <string name="previous">Trước</string>
-    <string name="next">Tiếp theo</string>
     <string name="visible">Hiển thị</string>
     <string name="tutorial">Hướng dẫn</string>
     <string name="apply">Áp dụng</string>
     <string name="sort">Sắp xếp</string>
-    <string name="website">Trang web</string>
-    <string name="description">Mô tả</string>
     <string name="category">Danh mục</string>
     <string name="maintainer">Người bảo trì</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">Ngày: %1$s</string>
-    <string name="pagination_page_of">Trang %1$d / %2$s</string>
-    <string name="pagination_page_one">Trang 1</string>
     <string name="logcat_filter_all">TẤT CẢ</string>
     <string name="invalid_color_format">Định dạng màu không hợp lệ</string>
     <string name="world_directory_not_found">Không tìm thấy thư mục thế giới</string>
@@ -948,11 +932,7 @@
     <string name="invalid_world_path">Đường dẫn thế giới không hợp lệ</string>
     <string name="invalid_worlds_directory">Thư mục thế giới không hợp lệ</string>
     <string name="cannot_open_link">Không thể mở liên kết: %1$s</string>
-    <string name="no_files_found">Không tìm thấy tệp</string>
-    <string name="failed_to_load_files">Không thể tải tệp: %1$s</string>
-    <string name="no_website_link_available">Không có liên kết trang web</string>
     <string name="sort_label_format">Sắp xếp: %1$s</string>
-    <string name="error_message_format">Lỗi: %1$s</string>
     <string name="world_name_placeholder">Tên thế giới</string>
     <string name="world_game_mode_survival_placeholder">Chế độ chơi: Sinh tồn</string>
     <string name="world_size_placeholder">Kích thước: 15,2 MB</string>

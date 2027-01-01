@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Mods page -->
-    <string name="mods_get_mods">Get mods</string>
     <string name="mods_subtitle">%1$s · Mods: %2$d · Enabled: %3$d</string>
     <string name="mods_subtitle_counts">Mods: %1$d · Enabled: %2$d</string>
     <string name="mods_only_enabled">Only show enabled mods</string>

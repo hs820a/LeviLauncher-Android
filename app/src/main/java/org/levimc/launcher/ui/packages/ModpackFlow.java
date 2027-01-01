@@ -104,7 +104,7 @@ final class ModpackFlow {
      */
     private static void install(Activity a, GameVersion target, String loader, InstallStep step) {
         TaskSession.Options options = TaskSession.Options
-                .builder(PackagesActivity.Instances.targetName(a, target))
+                .builder(Instances.targetName(a, target))
                 .title(R.string.pkg_task_title_install)
                 .methods(METHODS)
                 .build();
@@ -124,10 +124,10 @@ final class ModpackFlow {
                     Context c = a.isDestroyed() ? app : a;
                     if (result.isSuccess()) {
                         Toast.makeText(c, c.getString(R.string.pkg_new_instance_done,
-                                PackagesActivity.Instances.displayName(target)), Toast.LENGTH_LONG).show();
+                                Instances.displayName(target)), Toast.LENGTH_LONG).show();
                     } else if (!result.isCancelled()) {
                         Toast.makeText(c, c.getString(R.string.pkg_new_instance_package_failed,
-                                PackagesActivity.Instances.displayName(target), PkgUi.ErrorText.describe(c, result)),
+                                Instances.displayName(target), PkgUi.ErrorText.describe(c, result)),
                                 Toast.LENGTH_LONG).show();
                     }
                 });

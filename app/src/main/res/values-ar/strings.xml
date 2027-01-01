@@ -856,15 +856,6 @@
     <string name="quick_launch">تشغيل سريع</string>
     <string name="quick_launch_menu_subtitle">التشغيل بإجراءات URI</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">تصفح المحتوى ونزّله</string>
-    <string name="curseforge_search_hint">البحث عن المحتوى…</string>
-    <string name="curseforge_download">تنزيل</string>
-    <string name="curseforge_downloading">جارٍ التنزيل…</string>
-    <string name="curseforge_importing">جارٍ الاستيراد…</string>
-    <string name="curseforge_download_failed">فشل التنزيل</string>
-    <string name="curseforge_available_files">الملفات المتاحة</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">تشغيل</string>
@@ -911,7 +902,6 @@
         <item>استخدم التشغيل السريع للاتصال بخادم مباشرةً دون فتح اللعبة أولًا.</item>
         <item>يمكنك استيراد ملفات .mcworld و.mcpack و.mcaddon من صفحة إدارة المحتوى.</item>
         <item>أدر عدة حسابات Xbox داخل المشغّل وبدّل بينها بسهولة.</item>
-        <item>يتيح لك CurseForge تصفح محتوى المجتمع وتنزيله مباشرةً.</item>
         <item>استورد التعديلات لتوسيع ميزات Minecraft أو تحسينها وتحسين الأداء.</item>
         <item>يمكن أيضًا استخدام صور GIF المتحركة كخلفيات للمشغّل.</item>
         <item>غيّر أيقونة النسخة المثبتة من إعداداتها.</item>
@@ -940,22 +930,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">إغلاق</string>
-    <string name="previous">السابق</string>
-    <string name="next">التالي</string>
     <string name="visible">ظاهر</string>
     <string name="tutorial">دليل تعليمي</string>
     <string name="apply">تطبيق</string>
     <string name="sort">ترتيب</string>
-    <string name="website">الموقع الإلكتروني</string>
-    <string name="description">الوصف</string>
     <string name="category">الفئة</string>
     <string name="maintainer">المشرف</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">التاريخ: %1$s</string>
-    <string name="pagination_page_of">الصفحة %1$d من %2$s</string>
-    <string name="pagination_page_one">الصفحة 1</string>
     <string name="logcat_filter_all">الكل</string>
     <string name="invalid_color_format">تنسيق لون غير صالح</string>
     <string name="world_directory_not_found">لم يتم العثور على مجلد العالم</string>
@@ -965,11 +949,7 @@
     <string name="invalid_world_path">مسار عالم غير صالح</string>
     <string name="invalid_worlds_directory">مجلد عوالم غير صالح</string>
     <string name="cannot_open_link">تعذر فتح الرابط: %1$s</string>
-    <string name="no_files_found">لم يتم العثور على ملفات</string>
-    <string name="failed_to_load_files">فشل تحميل الملفات: %1$s</string>
-    <string name="no_website_link_available">لا يوجد رابط موقع إلكتروني</string>
     <string name="sort_label_format">الترتيب: %1$s</string>
-    <string name="error_message_format">خطأ: %1$s</string>
     <string name="world_name_placeholder">اسم العالم</string>
     <string name="world_game_mode_survival_placeholder">وضع اللعب: البقاء</string>
     <string name="world_size_placeholder">الحجم: 15.2 MB</string>

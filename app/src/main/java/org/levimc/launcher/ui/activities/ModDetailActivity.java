@@ -23,7 +23,7 @@ import org.levimc.launcher.core.mods.Mod;
 import org.levimc.launcher.core.mods.ModManager;
 import org.levimc.launcher.core.versions.GameVersion;
 import org.levimc.launcher.core.packages.engine.Cancel;
-import org.levimc.launcher.ui.packages.InstalledFragment;
+import org.levimc.launcher.ui.packages.InstalledMods;
 import org.levimc.launcher.ui.packages.PackageActions;
 import org.levimc.launcher.ui.views.MainViewModel;
 import org.levimc.launcher.ui.views.MainViewModelFactory;
@@ -57,9 +57,8 @@ public class ModDetailActivity extends BaseActivity {
     private View packageActionsContainer;
     private Button pkgUpdateButton;
     private Button pkgPromoteButton;
-    private Button pkgOpenPackageButton;
     /** The package owning this mod's folder, or null. */
-    private InstalledFragment.Model.Row pkgRow;
+    private InstalledMods.Model.Row pkgRow;
     private final Cancel pkgCancel = new Cancel();
     private int pkgRequest;
     /** Set once a delete went through: the screen closes when the mod is gone. */
@@ -109,7 +108,6 @@ public class ModDetailActivity extends BaseActivity {
         packageActionsContainer = findViewById(R.id.mod_pkg_actions);
         pkgUpdateButton = findViewById(R.id.pkg_update_button);
         pkgPromoteButton = findViewById(R.id.pkg_promote_button);
-        pkgOpenPackageButton = findViewById(R.id.pkg_open_package_button);
         pkgUpdateButton.setOnClickListener(v -> {
             GameVersion version = ModManager.getInstance().getCurrentVersion();
             if (pkgRow != null && version != null) {
@@ -122,14 +120,8 @@ public class ModDetailActivity extends BaseActivity {
                 PackageActions.promote(this, version, pkgRow, pkgDone(false));
             }
         });
-        pkgOpenPackageButton.setOnClickListener(v -> {
-            if (pkgRow != null) {
-                PackageActions.openPackage(this, ModManager.getInstance().getCurrentVersion(), pkgRow);
-            }
-        });
         DynamicAnim.applyPressScale(pkgUpdateButton);
         DynamicAnim.applyPressScale(pkgPromoteButton);
-        DynamicAnim.applyPressScale(pkgOpenPackageButton);
 
         Button deleteButton = findViewById(R.id.delete_mod_button);
         deleteButton.setOnClickListener(v -> confirmDeleteMod());
@@ -321,23 +313,22 @@ public class ModDetailActivity extends BaseActivity {
     /** Reads which package owns this mod's folder, then shows the chip and the package actions. */
     private void loadPkgState(List<Mod> mods) {
         int request = ++pkgRequest;
-        InstalledFragment.Loader.loadForMods(pkgCancel, ModManager.getInstance().getCurrentVersion(), mods, rows -> {
+        InstalledMods.Loader.loadForMods(pkgCancel, ModManager.getInstance().getCurrentVersion(), mods, rows -> {
             if (request != pkgRequest || isFinishing() || isDestroyed()) {
                 return;
             }
-            pkgRow = modFilenameArg == null ? null : InstalledFragment.Model.ownerOf(rows, modFilenameArg);
+            pkgRow = modFilenameArg == null ? null : InstalledMods.Model.ownerOf(rows, modFilenameArg);
             renderPackage();
         });
     }
 
     private void renderPackage() {
-        InstalledFragment.Model.Row row = pkgRow;
+        InstalledMods.Model.Row row = pkgRow;
         if (row == null) {
             packageActionsContainer.setVisibility(View.GONE);
             pkgChip.setVisibility(View.GONE);
             pkgUpdateButton.setVisibility(View.GONE);
             pkgPromoteButton.setVisibility(View.GONE);
-            pkgOpenPackageButton.setVisibility(View.GONE);
             return;
         }
         String text = getString(R.string.pkg_mod_managed, row.pkg.identity, row.pkg.version);
@@ -349,7 +340,6 @@ public class ModDetailActivity extends BaseActivity {
         pkgUpdateButton.setVisibility(row.canUpdate() ? View.VISIBLE : View.GONE);
         pkgUpdateButton.setText(getString(R.string.pkg_installed_update_available, row.targetVersion));
         pkgPromoteButton.setVisibility(!row.explicit() && !row.leviLamina ? View.VISIBLE : View.GONE);
-        pkgOpenPackageButton.setVisibility(row.hasPackagePage() ? View.VISIBLE : View.GONE);
         packageActionsContainer.setVisibility(row.canUpdate() || (!row.explicit() && !row.leviLamina)
                 || row.hasPackagePage() ? View.VISIBLE : View.GONE);
     }

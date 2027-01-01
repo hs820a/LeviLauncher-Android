@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Mods page -->
-    <string name="mods_get_mods">الحصول على مودات</string>
     <string name="mods_subtitle">%1$s · المودات: %2$d · المفعّلة: %3$d</string>
     <string name="mods_subtitle_counts">المودات: %1$d · المفعّلة: %2$d</string>
     <string name="mods_only_enabled">عرض المودات المفعّلة فقط</string>

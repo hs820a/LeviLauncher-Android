@@ -79,7 +79,7 @@ public final class LoaderCard implements TaskSession.GlobalListener {
         this.activity = activity;
         this.version = version;
         this.root = root;
-        this.targetName = PackagesActivity.Instances.targetName(activity, version);
+        this.targetName = Instances.targetName(activity, version);
         this.accent = PkgUi.accent(activity);
 
         statusView = root.findViewById(R.id.pkg_loader_status);
@@ -533,7 +533,7 @@ public final class LoaderCard implements TaskSession.GlobalListener {
         String label = actionLabel(action);
         PackageActions.confirm(activity, activity.getString(R.string.pkg_confirm_install_title),
                 activity.getString(R.string.pkg_loader_confirm_install, label, target,
-                        PackagesActivity.Instances.displayName(version)),
+                        Instances.displayName(version)),
                 label, () -> {
                     if (LoaderCard.Model.needsPrereleaseWarning(target)) {
                         PackageActions.confirm(activity, activity.getString(R.string.pkg_loader_prerelease_title),
@@ -588,7 +588,7 @@ public final class LoaderCard implements TaskSession.GlobalListener {
             return;
         }
         PackageActions.confirm(activity, activity.getString(R.string.pkg_loader_remove_title),
-                activity.getString(R.string.pkg_loader_remove_body, PackagesActivity.Instances.displayName(version)),
+                activity.getString(R.string.pkg_loader_remove_body, Instances.displayName(version)),
                 activity.getString(R.string.remove), this::runUninstall, () -> {
                 });
     }

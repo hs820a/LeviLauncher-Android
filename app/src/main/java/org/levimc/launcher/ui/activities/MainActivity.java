@@ -205,7 +205,6 @@ public class MainActivity extends BaseActivity {
 
         initModsSection();
         initContentManagementSection();
-        initMiscellaneousSection();
         initializeVersionManager();
     }
 
@@ -513,12 +512,6 @@ public class MainActivity extends BaseActivity {
         startActivity(intent);
     }
 
-    private void initMiscellaneousSection() {
-        binding.miscCurseforgeRow.setOnClickListener(v -> startActivity(new Intent(this, CurseForgeActivity.class)));
-        binding.miscPkgRow.setOnClickListener(v -> startActivity(org.levimc.launcher.ui.packages.PackagesActivity.intent(
-                this, versionManager != null ? versionManager.getSelectedVersion() : null, null)));
-    }
-
     /** Colors that depend on the chosen theme color, and the per-category icon chips. */
     private void styleHomeAccents() {
         int accent = UiKit.accent(this);
@@ -538,13 +531,9 @@ public class MainActivity extends BaseActivity {
         binding.homeLaunchDivider.setBackgroundColor(onAccent);
 
         UiKit.tintIconChip(binding.homeContentChip, binding.homeContentIcon, UiKit.PINK);
-        UiKit.tintIconChip(binding.homeDownloadChip, binding.homeDownloadIcon, UiKit.ORANGE);
         UiKit.tintIconChip(binding.homeWorldsChip, binding.homeWorldsIcon, UiKit.BLUE);
         UiKit.tintIconChip(binding.homeResourcePacksChip, binding.homeResourcePacksIcon, UiKit.PURPLE);
         UiKit.tintIconChip(binding.homeSkinPacksChip, binding.homeSkinPacksIcon, UiKit.ORANGE);
-        // The CurseForge logo keeps its own colors; only its chip is tinted.
-        UiKit.tintIconChip(binding.homeCurseforgeChip, null, UiKit.ORANGE);
-        UiKit.tintIconChip(binding.homePkgChip, binding.homePkgIcon, UiKit.GREEN);
     }
 
     private void setLaunchEnabled(boolean enabled) {

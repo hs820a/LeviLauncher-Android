@@ -73,18 +73,18 @@ public class InstalledModelTest {
         return Catalog.Index.build(details, RID);
     }
 
-    private static List<InstalledFragment.Model.ModEntry> mods() {
+    private static List<InstalledMods.Model.ModEntry> mods() {
         return Arrays.asList(
-                new InstalledFragment.Model.ModEntry("foo", "Foo Mod", true),
-                new InstalledFragment.Model.ModEntry("foo-extra", "Foo Extra", false),
-                new InstalledFragment.Model.ModEntry("App", "App", true),
-                new InstalledFragment.Model.ModEntry("local", "Local Mod", true),
-                new InstalledFragment.Model.ModEntry("LeviLamina", "LeviLamina", true),
-                new InstalledFragment.Model.ModEntry("plain", "Not a package", true));
+                new InstalledMods.Model.ModEntry("foo", "Foo Mod", true),
+                new InstalledMods.Model.ModEntry("foo-extra", "Foo Extra", false),
+                new InstalledMods.Model.ModEntry("App", "App", true),
+                new InstalledMods.Model.ModEntry("local", "Local Mod", true),
+                new InstalledMods.Model.ModEntry("LeviLamina", "LeviLamina", true),
+                new InstalledMods.Model.ModEntry("plain", "Not a package", true));
     }
 
-    private static InstalledFragment.Model.Row row(List<InstalledFragment.Model.Row> rows, String identity) {
-        for (InstalledFragment.Model.Row r : rows) {
+    private static InstalledMods.Model.Row row(List<InstalledMods.Model.Row> rows, String identity) {
+        for (InstalledMods.Model.Row r : rows) {
             if (r.pkg.identity.equals(identity)) {
                 return r;
             }
@@ -92,9 +92,9 @@ public class InstalledModelTest {
         throw new AssertionError("no row " + identity + " in " + rows);
     }
 
-    private static List<String> names(List<InstalledFragment.Model.Row> rows) {
+    private static List<String> names(List<InstalledMods.Model.Row> rows) {
         List<String> out = new ArrayList<>();
-        for (InstalledFragment.Model.Row r : rows) {
+        for (InstalledMods.Model.Row r : rows) {
             out.add(r.name);
         }
         return out;
@@ -102,11 +102,11 @@ public class InstalledModelTest {
 
     @Test
     public void testRowsJoinWorkspaceCatalogueAndMods() {
-        List<InstalledFragment.Model.Row> rows = InstalledFragment.Model.build(ws, index(), mods(), RID);
+        List<InstalledMods.Model.Row> rows = InstalledMods.Model.build(ws, index(), mods(), RID);
         // Sorted by name: catalogue names, the only mod's name, else the identity.
         assertEquals(Arrays.asList("App Pkg", "Foo", "github.com/a/lib", "LeviLamina", "Local Mod"), names(rows));
 
-        InstalledFragment.Model.Row foo = row(rows, "github.com/a/foo#client");
+        InstalledMods.Model.Row foo = row(rows, "github.com/a/foo#client");
         assertTrue(foo.explicit());
         assertEquals("a/foo", foo.identifier);
         assertEquals(Arrays.asList("foo", "foo-extra"), foo.folders);
@@ -115,93 +115,93 @@ public class InstalledModelTest {
         assertFalse(foo.allEnabled);
         assertFalse(foo.notLoadable());
         // Newest version with a possible Android build (1.1.0 is win-x64 only).
-        assertEquals(InstalledFragment.Model.UpdateState.AVAILABLE, foo.update);
+        assertEquals(InstalledMods.Model.UpdateState.AVAILABLE, foo.update);
         assertEquals("1.0.5", foo.targetVersion);
         assertTrue(foo.canUpdate());
         assertTrue(foo.requiredBy.isEmpty());
 
-        InstalledFragment.Model.Row app = row(rows, "github.com/a/app#client");
-        assertEquals(InstalledFragment.Model.UpdateState.LATEST, app.update);
+        InstalledMods.Model.Row app = row(rows, "github.com/a/app#client");
+        assertEquals(InstalledMods.Model.UpdateState.LATEST, app.update);
         assertEquals("2.0.0", app.targetVersion);
         assertTrue(app.allEnabled);
         assertNotNull(app.catalog);
         assertEquals("github.com/a/app", app.catalog.identifier);
 
-        InstalledFragment.Model.Row lib = row(rows, "github.com/a/lib");
+        InstalledMods.Model.Row lib = row(rows, "github.com/a/lib");
         assertFalse(lib.explicit());
         assertTrue(lib.notLoadable());
         assertFalse(lib.anyEnabled);
-        assertEquals(InstalledFragment.Model.UpdateState.NO_SOURCE, lib.update);
+        assertEquals(InstalledMods.Model.UpdateState.NO_SOURCE, lib.update);
         assertEquals("", lib.targetVersion);
         assertEquals(Arrays.asList("App Pkg"), lib.requiredBy);
         assertEquals(Arrays.asList("App Pkg"), lib.explicitRequiredBy);
         assertEquals("a/lib", lib.identifier);
 
         // LeviLamina is managed in the Loader settings: never an update here.
-        InstalledFragment.Model.Row ll = row(rows, "github.com/LiteLDev/LeviLamina#client");
+        InstalledMods.Model.Row ll = row(rows, "github.com/LiteLDev/LeviLamina#client");
         assertTrue(ll.leviLamina);
-        assertEquals(InstalledFragment.Model.UpdateState.NO_SOURCE, ll.update);
+        assertEquals(InstalledMods.Model.UpdateState.NO_SOURCE, ll.update);
         assertEquals(Arrays.asList("Foo"), ll.requiredBy);
         assertEquals(Arrays.asList("Foo"), ll.explicitRequiredBy);
 
-        InstalledFragment.Model.Row local = row(rows, "example.com/x/local");
+        InstalledMods.Model.Row local = row(rows, "example.com/x/local");
         assertNull(local.identifier);
         assertFalse(local.hasPackagePage());
         assertTrue(local.pkg.isLocal());
-        assertEquals(InstalledFragment.Model.UpdateState.NO_SOURCE, local.update);
+        assertEquals(InstalledMods.Model.UpdateState.NO_SOURCE, local.update);
     }
 
     @Test
     public void testWithoutCatalogue() {
-        List<InstalledFragment.Model.Row> rows = InstalledFragment.Model.build(ws, null, mods(), RID);
-        for (InstalledFragment.Model.Row r : rows) {
-            assertEquals(r.toString(), InstalledFragment.Model.UpdateState.NO_SOURCE, r.update);
+        List<InstalledMods.Model.Row> rows = InstalledMods.Model.build(ws, null, mods(), RID);
+        for (InstalledMods.Model.Row r : rows) {
+            assertEquals(r.toString(), InstalledMods.Model.UpdateState.NO_SOURCE, r.update);
             assertNull(r.catalog);
         }
         // One loadable mod names its package; several (foo) leave the identity, a legacy client variant folded.
         assertEquals("App", row(rows, "github.com/a/app#client").name);
         assertEquals("github.com/a/foo", row(rows, "github.com/a/foo#client").name);
         // Without mods every package is "not loadable".
-        for (InstalledFragment.Model.Row r : InstalledFragment.Model.build(ws, null, null, RID)) {
+        for (InstalledMods.Model.Row r : InstalledMods.Model.build(ws, null, null, RID)) {
             assertTrue(r.notLoadable());
         }
     }
 
     @Test
     public void testFilters() {
-        List<InstalledFragment.Model.Row> rows = InstalledFragment.Model.build(ws, index(), mods(), RID);
+        List<InstalledMods.Model.Row> rows = InstalledMods.Model.build(ws, index(), mods(), RID);
         assertEquals(Arrays.asList("App Pkg", "Foo", "Local Mod"),
-                names(InstalledFragment.Model.filter(rows, InstalledFragment.Model.Filter.EXPLICIT, false, "")));
+                names(InstalledMods.Model.filter(rows, InstalledMods.Model.Filter.EXPLICIT, false, "")));
         assertEquals(Arrays.asList("github.com/a/lib", "LeviLamina"),
-                names(InstalledFragment.Model.filter(rows, InstalledFragment.Model.Filter.DEPENDENCY, false, null)));
+                names(InstalledMods.Model.filter(rows, InstalledMods.Model.Filter.DEPENDENCY, false, null)));
         // Only enabled: a package with at least one enabled mod.
         assertEquals(Arrays.asList("App Pkg", "Foo", "LeviLamina", "Local Mod"),
-                names(InstalledFragment.Model.filter(rows, InstalledFragment.Model.Filter.ALL, true, "")));
+                names(InstalledMods.Model.filter(rows, InstalledMods.Model.Filter.ALL, true, "")));
         // The search matches names, identities and folders, ignoring case.
-        assertEquals(Arrays.asList("Foo"), names(InstalledFragment.Model.filter(rows, InstalledFragment.Model.Filter.ALL, false,
+        assertEquals(Arrays.asList("Foo"), names(InstalledMods.Model.filter(rows, InstalledMods.Model.Filter.ALL, false,
                 " EXTRA ")));
-        assertEquals(Arrays.asList("Local Mod"), names(InstalledFragment.Model.filter(rows, InstalledFragment.Model.Filter.ALL,
+        assertEquals(Arrays.asList("Local Mod"), names(InstalledMods.Model.filter(rows, InstalledMods.Model.Filter.ALL,
                 false, "example.com")));
-        assertTrue(InstalledFragment.Model.filter(rows, InstalledFragment.Model.Filter.DEPENDENCY, false, "app").isEmpty());
+        assertTrue(InstalledMods.Model.filter(rows, InstalledMods.Model.Filter.DEPENDENCY, false, "app").isEmpty());
     }
 
     @Test
     public void testFolderLookup() {
-        List<InstalledFragment.Model.Row> rows = InstalledFragment.Model.build(ws, index(), mods(), RID);
-        Map<String, InstalledFragment.Model.Row> byFolder = InstalledFragment.Model.byFolder(rows);
-        assertEquals("github.com/a/foo#client", byFolder.get(InstalledFragment.Model.folderKey(" FOO-EXTRA ")).pkg.identity);
-        assertNull(byFolder.get(InstalledFragment.Model.folderKey("plain")));
-        assertEquals("github.com/a/app#client", InstalledFragment.Model.ownerOf(rows, "app").pkg.identity);
-        assertNull(InstalledFragment.Model.ownerOf(rows, "plain"));
-        assertNull(InstalledFragment.Model.ownerOf(rows, null));
+        List<InstalledMods.Model.Row> rows = InstalledMods.Model.build(ws, index(), mods(), RID);
+        Map<String, InstalledMods.Model.Row> byFolder = InstalledMods.Model.byFolder(rows);
+        assertEquals("github.com/a/foo#client", byFolder.get(InstalledMods.Model.folderKey(" FOO-EXTRA ")).pkg.identity);
+        assertNull(byFolder.get(InstalledMods.Model.folderKey("plain")));
+        assertEquals("github.com/a/app#client", InstalledMods.Model.ownerOf(rows, "app").pkg.identity);
+        assertNull(InstalledMods.Model.ownerOf(rows, "plain"));
+        assertNull(InstalledMods.Model.ownerOf(rows, null));
     }
 
     @Test
     public void testIncludesPreview() {
         InstalledPackages.Pkg p = new InstalledPackages.Pkg("github.com/a/many", "github.com/a/many", "",
                 "1.0.0", true, "", null, Arrays.asList("a", "b", "c", "d", "e"), null);
-        InstalledFragment.Model.Row r = new InstalledFragment.Model.Row(p, "Many", "a/many", null, false, Arrays.asList("a"),
-                true, true, InstalledFragment.Model.UpdateState.NO_SOURCE, "", Arrays.asList(), Arrays.asList());
+        InstalledMods.Model.Row r = new InstalledMods.Model.Row(p, "Many", "a/many", null, false, Arrays.asList("a"),
+                true, true, InstalledMods.Model.UpdateState.NO_SOURCE, "", Arrays.asList(), Arrays.asList());
         assertEquals(Arrays.asList("a", "b", "c"), r.previewFolders());
         assertEquals(2, r.extraFolders());
         assertEquals("github.com/a/many", r.key());
@@ -209,18 +209,18 @@ public class InstalledModelTest {
 
     @Test
     public void testTargetAvailability() {
-        List<InstalledFragment.Model.Row> rows = InstalledFragment.Model.build(ws, index(), mods(), RID);
+        List<InstalledMods.Model.Row> rows = InstalledMods.Model.build(ws, index(), mods(), RID);
         // foo updates to 1.0.5 (Android build), skipping the Windows-only 1.1.0.
-        InstalledFragment.Model.Row foo = row(rows, "github.com/a/foo#client");
+        InstalledMods.Model.Row foo = row(rows, "github.com/a/foo#client");
         assertEquals("1.0.5", foo.targetVersion);
         assertEquals(CatalogModels.Availability.AVAILABLE, foo.targetAvailability(RID));
-        InstalledFragment.Model.Row app = row(rows, "github.com/a/app#client");
+        InstalledMods.Model.Row app = row(rows, "github.com/a/app#client");
         assertEquals("2.0.0", app.targetVersion);
         assertEquals(CatalogModels.Availability.AVAILABLE, app.targetAvailability(RID));
         assertEquals(CatalogModels.Availability.UNAVAILABLE, app.targetAvailability("osx-arm64"));
         // No catalogue entry or no catalogue: no target, nothing to ask.
         assertNull(row(rows, "github.com/a/lib").targetAvailability(RID));
-        List<InstalledFragment.Model.Row> offline = InstalledFragment.Model.build(ws, null, mods(), RID);
+        List<InstalledMods.Model.Row> offline = InstalledMods.Model.build(ws, null, mods(), RID);
         assertNull(row(offline, "github.com/a/foo#client").targetAvailability(RID));
     }
 
@@ -229,17 +229,17 @@ public class InstalledModelTest {
         Catalog.Index index = index();
         // Install by identifier follows the install dialog's platform rule.
         // The catalogue keeps every client version of a package it lists: the Windows-only 1.1.0 cannot be installed.
-        assertEquals(CatalogModels.Availability.UNAVAILABLE, InstalledFragment.Model.catalogAvailability(index, "a/foo", "1.1.0", RID));
-        assertEquals(CatalogModels.Availability.AVAILABLE, InstalledFragment.Model.catalogAvailability(index, "a/foo", "v1.0.5", RID));
+        assertEquals(CatalogModels.Availability.UNAVAILABLE, InstalledMods.Model.catalogAvailability(index, "a/foo", "1.1.0", RID));
+        assertEquals(CatalogModels.Availability.AVAILABLE, InstalledMods.Model.catalogAvailability(index, "a/foo", "v1.0.5", RID));
         assertEquals(CatalogModels.Availability.AVAILABLE,
-                InstalledFragment.Model.catalogAvailability(index, "github.com/a/foo#client", "1.0.0", RID));
-        assertEquals(CatalogModels.Availability.AVAILABLE, InstalledFragment.Model.catalogAvailability(index, "a/app", "2.0.0", RID));
+                InstalledMods.Model.catalogAvailability(index, "github.com/a/foo#client", "1.0.0", RID));
+        assertEquals(CatalogModels.Availability.AVAILABLE, InstalledMods.Model.catalogAvailability(index, "a/app", "2.0.0", RID));
         // Not in the catalogue: the engine decides.
-        assertNull(InstalledFragment.Model.catalogAvailability(index, "a/foo", "9.9.9", RID));
-        assertNull(InstalledFragment.Model.catalogAvailability(index, "a/foo#server", "1.0.5", RID));
-        assertNull(InstalledFragment.Model.catalogAvailability(index, "a/unknown", "1.0.0", RID));
-        assertNull(InstalledFragment.Model.catalogAvailability(index, "not an id", "1.0.0", RID));
-        assertNull(InstalledFragment.Model.catalogAvailability(null, "a/foo", "1.1.0", RID));
+        assertNull(InstalledMods.Model.catalogAvailability(index, "a/foo", "9.9.9", RID));
+        assertNull(InstalledMods.Model.catalogAvailability(index, "a/foo#server", "1.0.5", RID));
+        assertNull(InstalledMods.Model.catalogAvailability(index, "a/unknown", "1.0.0", RID));
+        assertNull(InstalledMods.Model.catalogAvailability(index, "not an id", "1.0.0", RID));
+        assertNull(InstalledMods.Model.catalogAvailability(null, "a/foo", "1.1.0", RID));
     }
 
     /** LeviLamina 26.60.3 and Vibrant Toggle 1.2.0 (on LeviLamina 26.60.*), as on the device. */
@@ -272,9 +272,9 @@ public class InstalledModelTest {
         // 1.3.0 needs LeviLamina 26.70.*; the installed 26.60.3 fits 1.2.1 only.
         Catalog.Index index = vvIndex(vvVersion("1.3.0", "26.70.*"), vvVersion("1.2.1", "26.60.*"),
                 vvVersion("1.2.0", "26.60.*"));
-        InstalledFragment.Model.Row vv = row(InstalledFragment.Model.build(loaderWorkspace("Loader", true), index, null, RID),
+        InstalledMods.Model.Row vv = row(InstalledMods.Model.build(loaderWorkspace("Loader", true), index, null, RID),
                 "github.com/jasmijasmi/VV-toggle#client");
-        assertEquals(InstalledFragment.Model.UpdateState.AVAILABLE, vv.update);
+        assertEquals(InstalledMods.Model.UpdateState.AVAILABLE, vv.update);
         assertEquals("1.2.1", vv.targetVersion);
         assertTrue(vv.canUpdate());
     }
@@ -283,9 +283,9 @@ public class InstalledModelTest {
     public void testUpdateNeedingAnotherLoaderIsIncompatible() throws Exception {
         // Only 1.3.0 is newer, and it needs LeviLamina 26.70.*: no update, an incompatible state naming it.
         Catalog.Index index = vvIndex(vvVersion("1.3.0", "26.70.*"), vvVersion("1.2.0", "26.60.*"));
-        InstalledFragment.Model.Row vv = row(InstalledFragment.Model.build(loaderWorkspace("Loader", true), index, null, RID),
+        InstalledMods.Model.Row vv = row(InstalledMods.Model.build(loaderWorkspace("Loader", true), index, null, RID),
                 "github.com/jasmijasmi/VV-toggle#client");
-        assertEquals(InstalledFragment.Model.UpdateState.INCOMPATIBLE, vv.update);
+        assertEquals(InstalledMods.Model.UpdateState.INCOMPATIBLE, vv.update);
         assertEquals("1.3.0", vv.targetVersion);
         assertFalse(vv.canUpdate());
         assertTrue(PackageActions.Batch.updatable(Arrays.asList(vv)).isEmpty());
@@ -301,12 +301,12 @@ public class InstalledModelTest {
         raw.put("1.26.60.05", Arrays.asList("26.60.3"));
         LeviLamina.Db db = LeviLamina.Db.normalize(raw);
         // The instance's versionName names the database key 1.26.60.05: LeviLamina 26.60.3 fits 1.2.1.
-        InstalledFragment.Model.Row vv = row(InstalledFragment.Model.build(noLoader, index, null, RID, db, "1.26.60.5"),
+        InstalledMods.Model.Row vv = row(InstalledMods.Model.build(noLoader, index, null, RID, db, "1.26.60.5"),
                 "github.com/jasmijasmi/VV-toggle#client");
-        assertEquals(InstalledFragment.Model.UpdateState.AVAILABLE, vv.update);
+        assertEquals(InstalledMods.Model.UpdateState.AVAILABLE, vv.update);
         assertEquals("1.2.1", vv.targetVersion);
         // Without the database nothing tells: the newest.
-        vv = row(InstalledFragment.Model.build(noLoader, index, null, RID, null, "1.26.60.5"),
+        vv = row(InstalledMods.Model.build(noLoader, index, null, RID, null, "1.26.60.5"),
                 "github.com/jasmijasmi/VV-toggle#client");
         assertEquals("1.3.0", vv.targetVersion);
         assertTrue(vv.canUpdate());

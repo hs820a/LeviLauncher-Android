@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <string name="mods_empty_levimc">কোনো LeviMC মড ইনস্টল নেই</string>
-    <string name="mods_empty_levimc_help">LeviMC থেকে ইনস্টল করা মড এখানে দেখাবে। ক্যাটালগ দেখতে মড সংগ্রহ করুন ব্যবহার করুন।</string>
+    <string name="mods_empty_levimc_help">LeviMC থেকে ইনস্টল করা মড এখানে দেখাবে।</string>
     <string name="mods_empty_normal">কোনো বাহ্যিক মড ইনস্টল নেই</string>
     <string name="mods_empty_normal_help">ফাইল থেকে যোগ করা মড এখানে দেখাবে। ইমপোর্ট করতে মড যোগ করুন।</string>
     <string name="content_import_here">এখানে ইমপোর্ট</string>

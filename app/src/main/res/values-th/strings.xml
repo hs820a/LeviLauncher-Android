@@ -837,15 +837,6 @@
     <string name="quick_launch">เปิดเกมด่วน</string>
     <string name="quick_launch_menu_subtitle">เปิดเกมด้วยการดำเนินการ URI</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">เรียกดูและดาวน์โหลดเนื้อหา</string>
-    <string name="curseforge_search_hint">ค้นหาเนื้อหา…</string>
-    <string name="curseforge_download">ดาวน์โหลด</string>
-    <string name="curseforge_downloading">กำลังดาวน์โหลด…</string>
-    <string name="curseforge_importing">กำลังนำเข้า…</string>
-    <string name="curseforge_download_failed">ดาวน์โหลดไม่สำเร็จ</string>
-    <string name="curseforge_available_files">ไฟล์ที่มี</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">เปิดเกม</string>
@@ -892,7 +883,6 @@
         <item>ใช้การเปิดด่วนเพื่อเชื่อมต่อเซิร์ฟเวอร์โดยตรงโดยไม่ต้องเปิดเกมก่อน</item>
         <item>นำเข้าไฟล์ .mcworld, .mcpack และ .mcaddon ได้จากหน้าจัดการเนื้อหา</item>
         <item>จัดการบัญชี Xbox หลายบัญชีในตัวเรียกใช้งานและสลับบัญชีได้อย่างราบรื่น</item>
-        <item>CurseForge ให้คุณเรียกดูและดาวน์โหลดเนื้อหาชุมชนได้โดยตรง</item>
         <item>นำเข้าม็อดเพื่อเพิ่มหรือปรับปรุงฟีเจอร์และประสิทธิภาพของ Minecraft</item>
         <item>ใช้ GIF แบบเคลื่อนไหวเป็นวอลเปเปอร์ของตัวเรียกใช้งานได้ด้วย</item>
         <item>เปลี่ยนไอคอนอินสแตนซ์ได้จากการตั้งค่าของอินสแตนซ์นั้น</item>
@@ -921,22 +911,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">ปิด</string>
-    <string name="previous">ก่อนหน้า</string>
-    <string name="next">ถัดไป</string>
     <string name="visible">มองเห็นได้</string>
     <string name="tutorial">บทแนะนำ</string>
     <string name="apply">นำไปใช้</string>
     <string name="sort">จัดเรียง</string>
-    <string name="website">เว็บไซต์</string>
-    <string name="description">คำอธิบาย</string>
     <string name="category">หมวดหมู่</string>
     <string name="maintainer">ผู้ดูแล</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">วันที่: %1$s</string>
-    <string name="pagination_page_of">หน้า %1$d จาก %2$s</string>
-    <string name="pagination_page_one">หน้า 1</string>
     <string name="logcat_filter_all">ทั้งหมด</string>
     <string name="invalid_color_format">รูปแบบสีไม่ถูกต้อง</string>
     <string name="world_directory_not_found">ไม่พบโฟลเดอร์โลก</string>
@@ -946,11 +930,7 @@
     <string name="invalid_world_path">เส้นทางโลกไม่ถูกต้อง</string>
     <string name="invalid_worlds_directory">โฟลเดอร์โลกไม่ถูกต้อง</string>
     <string name="cannot_open_link">เปิดลิงก์ไม่ได้: %1$s</string>
-    <string name="no_files_found">ไม่พบไฟล์</string>
-    <string name="failed_to_load_files">โหลดไฟล์ไม่สำเร็จ: %1$s</string>
-    <string name="no_website_link_available">ไม่มีลิงก์เว็บไซต์</string>
     <string name="sort_label_format">จัดเรียง: %1$s</string>
-    <string name="error_message_format">ข้อผิดพลาด: %1$s</string>
     <string name="world_name_placeholder">ชื่อโลก</string>
     <string name="world_game_mode_survival_placeholder">โหมดเกม: เอาชีวิตรอด</string>
     <string name="world_size_placeholder">ขนาด: 15.2 MB</string>

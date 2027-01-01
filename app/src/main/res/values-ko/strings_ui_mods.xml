@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Mods page -->
-    <string name="mods_get_mods">모드 받기</string>
     <string name="mods_subtitle">%1$s · 모드: %2$d · 활성화: %3$d</string>
     <string name="mods_subtitle_counts">모드: %1$d · 활성화: %2$d</string>
     <string name="mods_only_enabled">활성화된 모드만 표시</string>

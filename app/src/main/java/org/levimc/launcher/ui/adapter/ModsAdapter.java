@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.mods.Mod;
-import org.levimc.launcher.ui.packages.InstalledFragment;
+import org.levimc.launcher.ui.packages.InstalledMods;
 import org.levimc.launcher.ui.widget.LauncherPopup;
 
 import java.util.ArrayList;
@@ -31,8 +31,8 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
     private OnModUninstallListener onModUninstallListener;
     private ItemTouchHelper itemTouchHelper;
     private OnPkgUpdateClickListener onPkgUpdateClickListener;
-    /** The packages owning mod folders (lower-case folder), from InstalledFragment.Model.byFolder. */
-    private Map<String, InstalledFragment.Model.Row> pkgRows = Collections.emptyMap();
+    /** The packages owning mod folders (lower-case folder), from InstalledMods.Model.byFolder. */
+    private Map<String, InstalledMods.Model.Row> pkgRows = Collections.emptyMap();
     /** False while the list is filtered or sorted: a reorder only makes sense on the full load order. */
     private boolean reorderEnabled = true;
 
@@ -55,7 +55,7 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
 
     /** The "Update to X" chip of a mod a package owns was tapped. */
     public interface OnPkgUpdateClickListener {
-        void onPkgUpdateClick(Mod mod, InstalledFragment.Model.Row row);
+        void onPkgUpdateClick(Mod mod, InstalledMods.Model.Row row);
     }
 
     public ModsAdapter(List<Mod> mods) {
@@ -98,7 +98,7 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
     }
 
     /** Shows the package badge and update chip of the folders packages own (loaded asynchronously). */
-    public void setPkgRows(Map<String, InstalledFragment.Model.Row> byFolder) {
+    public void setPkgRows(Map<String, InstalledMods.Model.Row> byFolder) {
         this.pkgRows = byFolder == null ? Collections.emptyMap() : byFolder;
         notifyDataSetChanged();
     }
@@ -136,7 +136,7 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
 
         bindPackage(holder, mod);
         if (holder.badgesRow != null) {
-            InstalledFragment.Model.Row row = pkgRows.get(InstalledFragment.Model.folderKey(mod.getId()));
+            InstalledMods.Model.Row row = pkgRows.get(InstalledMods.Model.folderKey(mod.getId()));
             holder.badgesRow.setVisibility(row != null && row.canUpdate() ? View.VISIBLE : View.GONE);
         }
         holder.switchBtn.setContentDescription(holder.itemView.getContext().getString(R.string.mods_enable_mod, mod.getDisplayName()));
@@ -241,7 +241,7 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
     }
 
     private void bindPackage(ModViewHolder holder, Mod mod) {
-        InstalledFragment.Model.Row row = pkgRows.get(InstalledFragment.Model.folderKey(mod.getId()));
+        InstalledMods.Model.Row row = pkgRows.get(InstalledMods.Model.folderKey(mod.getId()));
         if (holder.pkgBadge != null) {
             holder.pkgBadge.setVisibility(row != null ? View.VISIBLE : View.GONE);
             if (row != null) {

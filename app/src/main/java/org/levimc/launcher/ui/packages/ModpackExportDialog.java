@@ -97,7 +97,7 @@ public final class ModpackExportDialog {
                 PackageEngine.State state = service.engine(dir).state();
                 gameData = InstanceContent.gameDataDir(app, version);
                 plan = ModpackExport.plan(dir, ModpackExport.Pkg.of(state.packages), state.platform, gameData,
-                        PackagesActivity.Instances.gameVersion(version));
+                        Instances.gameVersion(version));
             } catch (PackageService.Failure | PackageException | RuntimeException e) {
                 error = PackageService.message(e);
             }
@@ -141,7 +141,7 @@ public final class ModpackExportDialog {
                 : a.getString(R.string.pkg_modpack_export_kind_content);
         if (contentShared) text += "\n" + a.getString(R.string.pkg_modpack_export_no_isolation);
         kind.setText(text);
-        ModpackExport.Meta defaults = ModpackExport.Meta.defaults(PackagesActivity.Instances.displayName(version));
+        ModpackExport.Meta defaults = ModpackExport.Meta.defaults(Instances.displayName(version));
         name.setText(defaults.name);
         id.setText(defaults.id);
         ver.setText(defaults.version);

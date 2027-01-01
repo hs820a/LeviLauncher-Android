@@ -840,15 +840,6 @@
     <string name="quick_launch">त्वरित लॉन्च</string>
     <string name="quick_launch_menu_subtitle">URI कार्यों के साथ लॉन्च करें</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">सामग्री ब्राउज़ करें और डाउनलोड करें</string>
-    <string name="curseforge_search_hint">सामग्री खोजें…</string>
-    <string name="curseforge_download">डाउनलोड</string>
-    <string name="curseforge_downloading">डाउनलोड हो रहा है…</string>
-    <string name="curseforge_importing">आयात हो रहा है…</string>
-    <string name="curseforge_download_failed">डाउनलोड विफल</string>
-    <string name="curseforge_available_files">उपलब्ध फ़ाइलें</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">लॉन्च</string>
@@ -895,7 +886,6 @@
         <item>पहले गेम खोले बिना सर्वर से सीधे कनेक्ट करने के लिए त्वरित लॉन्च का उपयोग करें।</item>
         <item>आप सामग्री प्रबंधन पृष्ठ से .mcworld, .mcpack और .mcaddon फ़ाइलें आयात कर सकते हैं।</item>
         <item>लॉन्चर के अंदर कई Xbox खाते प्रबंधित करें और उनके बीच निर्बाध रूप से स्विच करें।</item>
-        <item>CurseForge आपको सीधे सामुदायिक सामग्री ब्राउज़ और डाउनलोड करने देता है।</item>
         <item>Minecraft सुविधाओं और प्रदर्शन का विस्तार या वृद्धि करने के लिए बाहरी देशी SO मॉड्यूल लोड करें।</item>
         <item>आप लॉन्चर के वॉलपेपर के रूप में एनिमेटेड GIF भी इस्तेमाल कर सकते हैं।</item>
         <item>इंस्टेंस का आइकन उसकी सेटिंग्स से बदलें।</item>
@@ -924,22 +914,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">बंद करें</string>
-    <string name="previous">पिछला</string>
-    <string name="next">अगला</string>
     <string name="visible">दृश्य</string>
     <string name="tutorial">ट्यूटोरियल</string>
     <string name="apply">लागू करें</string>
     <string name="sort">क्रमबद्ध करें</string>
-    <string name="website">वेबसाइट</string>
-    <string name="description">विवरण</string>
     <string name="category">श्रेणी</string>
     <string name="maintainer">मेंटेनर</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">दिनांक: %1$s</string>
-    <string name="pagination_page_of">पृष्ठ %1$d / %2$s</string>
-    <string name="pagination_page_one">पेज 1</string>
     <string name="logcat_filter_all">सभी</string>
     <string name="invalid_color_format">अमान्य रंग प्रारूप</string>
     <string name="world_directory_not_found">वर्ल्ड निर्देशिका नहीं मिली</string>
@@ -949,11 +933,7 @@
     <string name="invalid_world_path">अमान्य वर्ल्ड पथ</string>
     <string name="invalid_worlds_directory">अमान्य वर्ल्ड निर्देशिका</string>
     <string name="cannot_open_link">लिंक नहीं खोला जा सका: %1$s</string>
-    <string name="no_files_found">कोई फ़ाइल नहीं मिली</string>
-    <string name="failed_to_load_files">फ़ाइलें लोड नहीं हो सकीं: %1$s</string>
-    <string name="no_website_link_available">कोई वेबसाइट लिंक उपलब्ध नहीं है</string>
     <string name="sort_label_format">क्रमबद्ध करें: %1$s</string>
-    <string name="error_message_format">त्रुटि: %1$s</string>
     <string name="world_name_placeholder">वर्ल्ड का नाम</string>
     <string name="world_game_mode_survival_placeholder">गेम मोड: सर्वाइवल</string>
     <string name="world_size_placeholder">आकार: 15.2 MB</string>

@@ -29,27 +29,27 @@ import java.util.List;
 public class BatchTest {
     @Rule
     public TemporaryFolder tmp = new TemporaryFolder();
-    static InstalledFragment.Model.Row row(String id, String variant, String version, boolean explicit, String name,
-                                     InstalledFragment.Model.UpdateState update, String target) {
+    static InstalledMods.Model.Row row(String id, String variant, String version, boolean explicit, String name,
+                                     InstalledMods.Model.UpdateState update, String target) {
         String identity = variant.isEmpty() ? id : id + "#" + variant;
         InstalledPackages.Pkg p = new InstalledPackages.Pkg(identity, id, variant, version, explicit,
                 identity + "@" + version, null, Collections.singletonList(name.toLowerCase()), null);
         String frontend = PackageService.frontendIdentifier(id, variant);
         boolean ll = PackageService.isLeviLamina(id);
-        return new InstalledFragment.Model.Row(p, name, frontend, null, ll, p.folders, true, true, update, target,
+        return new InstalledMods.Model.Row(p, name, frontend, null, ll, p.folders, true, true, update, target,
                 Collections.emptyList(), Collections.emptyList());
     }
 
-    static final InstalledFragment.Model.Row FOO = row("github.com/a/foo", "client", "1.0.0", true, "Foo",
-            InstalledFragment.Model.UpdateState.AVAILABLE, "1.1.0");
-    static final InstalledFragment.Model.Row BAR = row("github.com/a/bar", "", "2.0.0", true, "Bar",
-            InstalledFragment.Model.UpdateState.AVAILABLE, "2.1.0");
-    static final InstalledFragment.Model.Row BAZ = row("github.com/a/baz", "client", "3.0.0", true, "Baz",
-            InstalledFragment.Model.UpdateState.LATEST, "3.0.0");
-    static final InstalledFragment.Model.Row DEP = row("github.com/a/dep", "client", "0.1.0", false, "Dep",
-            InstalledFragment.Model.UpdateState.NO_SOURCE, "");
-    static final InstalledFragment.Model.Row LL = row("github.com/LiteLDev/LeviLamina", "client", "1.2.0", false,
-            "LeviLamina", InstalledFragment.Model.UpdateState.NO_SOURCE, "");
+    static final InstalledMods.Model.Row FOO = row("github.com/a/foo", "client", "1.0.0", true, "Foo",
+            InstalledMods.Model.UpdateState.AVAILABLE, "1.1.0");
+    static final InstalledMods.Model.Row BAR = row("github.com/a/bar", "", "2.0.0", true, "Bar",
+            InstalledMods.Model.UpdateState.AVAILABLE, "2.1.0");
+    static final InstalledMods.Model.Row BAZ = row("github.com/a/baz", "client", "3.0.0", true, "Baz",
+            InstalledMods.Model.UpdateState.LATEST, "3.0.0");
+    static final InstalledMods.Model.Row DEP = row("github.com/a/dep", "client", "0.1.0", false, "Dep",
+            InstalledMods.Model.UpdateState.NO_SOURCE, "");
+    static final InstalledMods.Model.Row LL = row("github.com/LiteLDev/LeviLamina", "client", "1.2.0", false,
+            "LeviLamina", InstalledMods.Model.UpdateState.NO_SOURCE, "");
 
     @Test
     public void testCheckUpdate() {

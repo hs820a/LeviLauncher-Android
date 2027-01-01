@@ -840,15 +840,6 @@
     <string name="quick_launch">কুইক লঞ্চ</string>
     <string name="quick_launch_menu_subtitle">URI কাজসহ চালু করুন</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">কনটেন্ট ব্রাউজ ও ডাউনলোড করুন</string>
-    <string name="curseforge_search_hint">কনটেন্ট খুঁজুন…</string>
-    <string name="curseforge_download">ডাউনলোড</string>
-    <string name="curseforge_downloading">ডাউনলোড হচ্ছে…</string>
-    <string name="curseforge_importing">ইমপোর্ট হচ্ছে…</string>
-    <string name="curseforge_download_failed">ডাউনলোড ব্যর্থ</string>
-    <string name="curseforge_available_files">উপলভ্য ফাইল</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">গেম চালু করুন</string>
@@ -895,7 +886,6 @@
         <item>আগে গেম না খুলেই সরাসরি সার্ভারে সংযোগ করতে দ্রুত লঞ্চ ব্যবহার করুন।</item>
         <item>কনটেন্ট ম্যানেজমেন্ট পেজ থেকে .mcworld, .mcpack ও .mcaddon ফাইল ইমপোর্ট করতে পারেন।</item>
         <item>লঞ্চারের ভেতরে একাধিক Xbox অ্যাকাউন্ট পরিচালনা ও সহজে পরিবর্তন করুন।</item>
-        <item>CurseForge থেকে কমিউনিটির কনটেন্ট সরাসরি ব্রাউজ ও ডাউনলোড করতে পারেন।</item>
         <item>Minecraft-এর ফিচার ও পারফরম্যান্স বাড়াতে বা উন্নত করতে মড ইমপোর্ট করুন।</item>
         <item>অ্যানিমেটেড GIF-ও লঞ্চারের ওয়ালপেপার হিসেবে ব্যবহার করা যায়।</item>
         <item>ইনস্ট্যান্সের সেটিংস থেকে তার আইকন বদলান।</item>
@@ -924,22 +914,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">বন্ধ করুন</string>
-    <string name="previous">আগের</string>
-    <string name="next">পরের</string>
     <string name="visible">দৃশ্যমান</string>
     <string name="tutorial">টিউটোরিয়াল</string>
     <string name="apply">প্রয়োগ করুন</string>
     <string name="sort">সাজান</string>
-    <string name="website">ওয়েবসাইট</string>
-    <string name="description">বিবরণ</string>
     <string name="category">বিভাগ</string>
     <string name="maintainer">রক্ষণাবেক্ষণকারী</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">তারিখ: %1$s</string>
-    <string name="pagination_page_of">%2$s-এর মধ্যে পৃষ্ঠা %1$d</string>
-    <string name="pagination_page_one">পৃষ্ঠা 1</string>
     <string name="logcat_filter_all">সব</string>
     <string name="invalid_color_format">অবৈধ রঙের ফরম্যাট</string>
     <string name="world_directory_not_found">ওয়ার্ল্ড ফোল্ডার পাওয়া যায়নি</string>
@@ -949,11 +933,7 @@
     <string name="invalid_world_path">অবৈধ ওয়ার্ল্ড পাথ</string>
     <string name="invalid_worlds_directory">অবৈধ ওয়ার্ল্ড ফোল্ডার</string>
     <string name="cannot_open_link">লিংক খোলা যায়নি: %1$s</string>
-    <string name="no_files_found">ফাইল পাওয়া যায়নি</string>
-    <string name="failed_to_load_files">ফাইল লোড ব্যর্থ: %1$s</string>
-    <string name="no_website_link_available">ওয়েবসাইট লিংক নেই</string>
     <string name="sort_label_format">সাজান: %1$s</string>
-    <string name="error_message_format">ত্রুটি: %1$s</string>
     <string name="world_name_placeholder">ওয়ার্ল্ডের নাম</string>
     <string name="world_game_mode_survival_placeholder">গেম মোড: সারভাইভাল</string>
     <string name="world_size_placeholder">আকার: 15.2 MB</string>

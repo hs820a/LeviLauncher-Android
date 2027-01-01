@@ -840,15 +840,6 @@
     <string name="quick_launch">Lancement Rapide</string>
     <string name="quick_launch_menu_subtitle">Lancer avec des actions URI</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">Parcourir et télécharger des contenus</string>
-    <string name="curseforge_search_hint">Rechercher des contenus…</string>
-    <string name="curseforge_download">Télécharger</string>
-    <string name="curseforge_downloading">Téléchargement…</string>
-    <string name="curseforge_importing">Importation…</string>
-    <string name="curseforge_download_failed">Échec du téléchargement</string>
-    <string name="curseforge_available_files">Fichiers disponibles</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">Lancer</string>
@@ -895,7 +886,6 @@
         <item>Utilisez le Lancement Rapide pour vous connecter directement à un serveur sans ouvrir le jeu avant.</item>
         <item>Vous pouvez importer des fichiers .mcworld, .mcpack et .mcaddon dans Gestion de Contenu.</item>
         <item>Gérez plusieurs comptes Xbox et basculez entre eux de manière transparente.</item>
-        <item>CurseForge vous permet de télécharger du contenu de la communauté directement.</item>
         <item>Chargez des modules natifs SO externes pour étendre ou améliorer les performances de Minecraft.</item>
         <item>Les GIF animés peuvent aussi servir de fond d’écran au lanceur.</item>
         <item>Modifiez l’icône d’une instance depuis ses paramètres.</item>
@@ -924,22 +914,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">Fermer</string>
-    <string name="previous">Précédent</string>
-    <string name="next">Suivant</string>
     <string name="visible">Visible</string>
     <string name="tutorial">Tutoriel</string>
     <string name="apply">Appliquer</string>
     <string name="sort">Trier</string>
-    <string name="website">Site Web</string>
-    <string name="description">Description</string>
     <string name="category">Catégorie</string>
     <string name="maintainer">Mainteneur</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">Date : %1$s</string>
-    <string name="pagination_page_of">Page %1$d sur %2$s</string>
-    <string name="pagination_page_one">Page 1</string>
     <string name="logcat_filter_all">TOUS</string>
     <string name="invalid_color_format">Format de couleur invalide</string>
     <string name="world_directory_not_found">Dossier du monde introuvable</string>
@@ -949,11 +933,7 @@
     <string name="invalid_world_path">Chemin du monde invalide</string>
     <string name="invalid_worlds_directory">Dossier des mondes invalide</string>
     <string name="cannot_open_link">Impossible d\'ouvrir le lien : %1$s</string>
-    <string name="no_files_found">Aucun fichier trouvé</string>
-    <string name="failed_to_load_files">Échec du chargement des fichiers : %1$s</string>
-    <string name="no_website_link_available">Aucun lien de site Web disponible</string>
     <string name="sort_label_format">Trier : %1$s</string>
-    <string name="error_message_format">Erreur : %1$s</string>
     <string name="world_name_placeholder">Nom du monde</string>
     <string name="world_game_mode_survival_placeholder">Mode de jeu : Survie</string>
     <string name="world_size_placeholder">Taille : 15,2 Mo</string>

@@ -840,15 +840,6 @@
     <string name="quick_launch">Hızlı Başlat</string>
     <string name="quick_launch_menu_subtitle">URI işlemleriyle başlat</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">İçeriklere göz at ve indir</string>
-    <string name="curseforge_search_hint">İçerik ara…</string>
-    <string name="curseforge_download">İndir</string>
-    <string name="curseforge_downloading">İndiriliyor…</string>
-    <string name="curseforge_importing">İçe aktarılıyor…</string>
-    <string name="curseforge_download_failed">İndirme başarısız</string>
-    <string name="curseforge_available_files">Mevcut Dosyalar</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">Başlat</string>
@@ -895,7 +886,6 @@
         <item>Oyunu açmadan doğrudan bir sunucuya bağlanmak için Hızlı Başlat\'ı kullanın.</item>
         <item>İçerik Yönetimi sayfasından .mcworld, .mcpack ve .mcaddon dosyalarını içe aktarabilirsiniz.</item>
         <item>Başlatıcı içinde birden fazla Xbox hesabını yönetin ve aralarında sorunsuzca geçiş yapın.</item>
-        <item>CurseForge, topluluk içeriklerine doğrudan göz atmanızı ve indirmenizi sağlar.</item>
         <item>Minecraft özelliklerini ve performansını genişletmek veya geliştirmek için mod içe aktarın.</item>
         <item>Hareketli GIF’leri başlatıcı duvar kâğıdı olarak da kullanabilirsiniz.</item>
         <item>Bir örneğin simgesini kendi ayarlarından değiştirebilirsiniz.</item>
@@ -924,22 +914,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">Kapat</string>
-    <string name="previous">Önceki</string>
-    <string name="next">İleri</string>
     <string name="visible">Görünür</string>
     <string name="tutorial">Eğitim</string>
     <string name="apply">Uygula</string>
     <string name="sort">Sırala</string>
-    <string name="website">Web Sitesi</string>
-    <string name="description">Açıklama</string>
     <string name="category">Kategori</string>
     <string name="maintainer">Bakımcı</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">Tarih: %1$s</string>
-    <string name="pagination_page_of">Sayfa %1$d / %2$s</string>
-    <string name="pagination_page_one">Sayfa 1</string>
     <string name="logcat_filter_all">TÜMÜ</string>
     <string name="invalid_color_format">Geçersiz renk biçimi</string>
     <string name="world_directory_not_found">Dünya dizini bulunamadı</string>
@@ -949,11 +933,7 @@
     <string name="invalid_world_path">Geçersiz dünya yolu</string>
     <string name="invalid_worlds_directory">Geçersiz dünyalar dizini</string>
     <string name="cannot_open_link">Bağlantı açılamıyor: %1$s</string>
-    <string name="no_files_found">Dosya bulunamadı</string>
-    <string name="failed_to_load_files">Dosyalar yüklenemedi: %1$s</string>
-    <string name="no_website_link_available">Kullanılabilir web sitesi bağlantısı yok</string>
     <string name="sort_label_format">Sırala: %1$s</string>
-    <string name="error_message_format">Hata: %1$s</string>
     <string name="world_name_placeholder">Dünya Adı</string>
     <string name="world_game_mode_survival_placeholder">Oyun Modu: Hayatta Kalma</string>
     <string name="world_size_placeholder">Boyut: 15,2 MB</string>

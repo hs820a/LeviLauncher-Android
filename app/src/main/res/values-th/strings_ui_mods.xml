@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Mods page -->
-    <string name="mods_get_mods">รับม็อด</string>
     <string name="mods_subtitle">%1$s · ม็อด: %2$d · เปิดใช้: %3$d</string>
     <string name="mods_subtitle_counts">ม็อด: %1$d · เปิดใช้: %2$d</string>
     <string name="mods_only_enabled">แสดงเฉพาะม็อดที่เปิดใช้</string>

@@ -13,7 +13,7 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Numbers and dates of the Marketplace and CurseForge pages, as every LeviMC client shows them: compact counts
+ * Numbers and dates of the package and content screens, as every LeviMC client shows them: compact counts
  * (Intl.NumberFormat's compact notation with at most one decimal), full counts with grouping, relative times
  * (Intl.RelativeTimeFormat with numeric "auto") and localized dates.
  */

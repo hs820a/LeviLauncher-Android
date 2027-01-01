@@ -28,7 +28,7 @@ import org.levimc.launcher.core.versions.VersionManager;
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
 import org.levimc.launcher.ui.dialogs.InstallProgressDialog;
-import org.levimc.launcher.ui.packages.PackagesActivity;
+import org.levimc.launcher.ui.packages.Links;
 import org.levimc.launcher.ui.packages.LoaderCard;
 import org.levimc.launcher.ui.packages.ModpackExportDialog;
 import org.levimc.launcher.ui.widget.SegmentedControl;
@@ -128,10 +128,10 @@ public class InstanceSettingsActivity extends BaseActivity {
         initViews();
         populateData();
         loaderSection = new LoaderCard(this, version, findViewById(R.id.pkg_loader_card));
-        // The "Go to Loader" links open the Loader tab (PackagesActivity.Links.EXTRA_TAB).
-        String tab = getIntent().getStringExtra(PackagesActivity.Links.EXTRA_TAB);
-        int initialTab = PackagesActivity.Links.TAB_LOADER.equals(tab) ? TAB_LOADER
-                : PackagesActivity.Links.TAB_MANAGEMENT.equals(tab) ? TAB_MANAGEMENT : TAB_GENERAL;
+        // The "Go to Loader" links open the Loader tab (Links.EXTRA_TAB).
+        String tab = getIntent().getStringExtra(Links.EXTRA_TAB);
+        int initialTab = Links.TAB_LOADER.equals(tab) ? TAB_LOADER
+                : Links.TAB_MANAGEMENT.equals(tab) ? TAB_MANAGEMENT : TAB_GENERAL;
         if (savedInstanceState != null) {
             initialTab = Math.max(TAB_GENERAL, Math.min(TAB_MANAGEMENT, savedInstanceState.getInt("instance_settings_tab", initialTab)));
         }

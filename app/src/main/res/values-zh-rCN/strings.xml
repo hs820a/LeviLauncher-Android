@@ -840,15 +840,6 @@
     <string name="quick_launch">快速启动</string>
     <string name="quick_launch_menu_subtitle">通过 URI 操作启动</string>
 
-    <!-- CurseForge -->
-    <string name="curseforge_title">CurseForge</string>
-    <string name="curseforge_subtitle">浏览并下载内容</string>
-    <string name="curseforge_search_hint">搜索内容…</string>
-    <string name="curseforge_download">下载</string>
-    <string name="curseforge_downloading">下载中…</string>
-    <string name="curseforge_importing">导入中…</string>
-    <string name="curseforge_download_failed">下载失败</string>
-    <string name="curseforge_available_files">可用文件</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">启动</string>
@@ -895,7 +886,6 @@
         <item>使用快速启动可以不先打开游戏，直接连接到服务器。</item>
         <item>你可以在内容管理页面导入 .mcworld、.mcpack 和 .mcaddon 文件。</item>
         <item>在启动器中管理多个 Xbox 账号，并在它们之间无缝切换。</item>
-        <item>CurseForge 可以让你直接浏览并下载社区内容。</item>
         <item>导入模组以扩展或增强 Minecraft 功能和性能。</item>
         <item>动态 GIF 也可以用作启动器壁纸。</item>
         <item>可以在实例设置中更改实例图标。</item>
@@ -924,22 +914,16 @@
 
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">关闭</string>
-    <string name="previous">上一步</string>
-    <string name="next">下一步</string>
     <string name="visible">可见</string>
     <string name="tutorial">教程</string>
     <string name="apply">应用</string>
     <string name="sort">排序</string>
-    <string name="website">网站</string>
-    <string name="description">描述</string>
     <string name="category">类别</string>
     <string name="maintainer">维护者</string>
     <string name="youtube">YouTube</string>
     <string name="github">GitHub</string>
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">日期：%1$s</string>
-    <string name="pagination_page_of">第 %1$d 页，共 %2$s 页</string>
-    <string name="pagination_page_one">第 1 页</string>
     <string name="logcat_filter_all">全部</string>
     <string name="invalid_color_format">颜色格式无效</string>
     <string name="world_directory_not_found">未找到世界目录</string>
@@ -949,11 +933,7 @@
     <string name="invalid_world_path">世界路径无效</string>
     <string name="invalid_worlds_directory">世界目录无效</string>
     <string name="cannot_open_link">无法打开链接：%1$s</string>
-    <string name="no_files_found">未找到文件</string>
-    <string name="failed_to_load_files">加载文件失败：%1$s</string>
-    <string name="no_website_link_available">没有可用的网站链接</string>
     <string name="sort_label_format">排序：%1$s</string>
-    <string name="error_message_format">错误：%1$s</string>
     <string name="world_name_placeholder">世界名称</string>
     <string name="world_game_mode_survival_placeholder">游戏模式：生存</string>
     <string name="world_size_placeholder">大小：15.2 MB</string>
