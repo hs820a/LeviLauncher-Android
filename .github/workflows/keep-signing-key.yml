@@ -16,6 +16,6 @@ jobs:
       - name: Read the signing key cache
         uses: actions/cache/restore@v5
         with:
-          path: ~/.android/debug.keystore
-          key: debug-keystore-v1
+          path: /home/runner/.android/debug.keystore
+          key: ak7-signing-key-v2
           fail-on-cache-miss: true
