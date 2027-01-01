@@ -1717,7 +1717,6 @@ public class ContentListActivity extends BaseActivity {
         if (structureExtractor != null) {
             structureExtractor.shutdown();
         }
-        if (screenshotsAdapter != null) screenshotsAdapter.shutdown();
     }
 
     private static final class ContentListViews {

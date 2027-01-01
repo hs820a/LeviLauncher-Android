@@ -42,8 +42,8 @@ jobs:
           set -euo pipefail
 
           if [ -z "${GH_TOKEN:-}" ] || [ -z "${DISCORD_SDK_REPOSITORY:-}" ]; then
-            echo "::error::Configure the DISCORD_SDK_REPOSITORY Actions variable and DISCORD_SDK_TOKEN Actions secret."
-            exit 1
+            echo "::warning::No Discord SDK configured; building with the stand-in (Rich Presence disabled)."
+            exit 0
           fi
 
           mkdir -p app/libs
@@ -68,7 +68,7 @@ jobs:
 
           if [ -z "${GOOGLE_SERVICES_JSON_BASE64:-}" ]; then
             echo "HAS_GOOGLE_SERVICES=false" >> "$GITHUB_ENV"
-            echo "GOOGLE_SERVICES_JSON_BASE64 is not configured; using a CI-only Firebase placeholder for compile checks."
+            echo "GOOGLE_SERVICES_JSON_BASE64 is not configured; using a CI-only Firebase placeholder (no analytics, crash reports or news push)."
             mkdir -p app
             cat > app/google-services.json <<'JSON'
           {
@@ -88,7 +88,7 @@ jobs:
                 "oauth_client": [],
                 "api_key": [
                   {
-                    "current_key": "AIzaSyCIOnlyPlaceholderKey"
+                    "current_key": "AIzaSyCIOnlyPlaceholderKey0000000000000"
                   }
                 ],
                 "services": {
@@ -164,6 +164,13 @@ jobs:
           ndk-version: r28c
           link-to-sdk: true
 
+      # Same signing key on every run, so a new APK installs over the previous one.
+      - name: Keep the debug keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
       - name: Grant Execute Permission to gradlew
         run: chmod +x ./gradlew
 
@@ -176,16 +183,15 @@ jobs:
         if: env.HAS_GOOGLE_SERVICES == 'true'
         run: ./gradlew assembleDebug assembleBeta assembleRelease
 
-      - name: Compile Debug Without Firebase Secrets
+      - name: Build Debug APK Without Firebase Secrets
         if: env.HAS_GOOGLE_SERVICES == 'false'
-        run: ./gradlew :app:compileDebugKotlin :app:compileDebugJavaWithJavac
+        run: ./gradlew :app:assembleDebug
 
       - name: App Unit Tests
-        if: env.HAS_GOOGLE_SERVICES == 'true'
         run: ./gradlew :app:testDebugUnitTest
 
       - name: Upload Debug APK
-        if: env.HAS_GOOGLE_SERVICES == 'true'
+        if: ${{ !cancelled() && hashFiles('app/build/outputs/apk/debug/*.apk') != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: LeviLauncher-debug-apk

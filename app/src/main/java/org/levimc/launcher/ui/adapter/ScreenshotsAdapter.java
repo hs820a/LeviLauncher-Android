@@ -1,10 +1,6 @@
 package org.levimc.launcher.ui.adapter;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,6 +11,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.content.ScreenshotItem;
 
@@ -22,15 +20,11 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.ViewHolder> {
     private List<ScreenshotItem> screenshots;
     private final OnScreenshotClickListener listener;
     private final SimpleDateFormat dateFormat;
-    private final ExecutorService imageLoaderExecutor;
-    private final Handler mainThreadHandler;
 
     public interface OnScreenshotClickListener {
         void onDeleteClick(ScreenshotItem screenshot);
@@ -41,8 +35,6 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
         this.screenshots = screenshots;
         this.listener = listener;
         this.dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
-        this.imageLoaderExecutor = Executors.newFixedThreadPool(4);
-        this.mainThreadHandler = new Handler(Looper.getMainLooper());
     }
 
     public void updateData(List<ScreenshotItem> newScreenshots) {
@@ -64,22 +56,8 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
         holder.nameText.setText(screenshot.name);
         holder.dateText.setText(holder.itemView.getContext().getString(R.string.screenshot_date_format, dateFormat.format(new Date(screenshot.captureTime))));
 
-        holder.imageView.setImageBitmap(null);
-        holder.imageView.setTag(screenshot.file.getAbsolutePath());
-
-        imageLoaderExecutor.execute(() -> {
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inSampleSize = 4;
-            Bitmap bitmap = BitmapFactory.decodeFile(screenshot.file.getAbsolutePath(), options);
-            
-            mainThreadHandler.post(() -> {
-                if (holder.imageView.getTag().equals(screenshot.file.getAbsolutePath())) {
-                    if (bitmap != null) {
-                        holder.imageView.setImageBitmap(bitmap);
-                    }
-                }
-            });
-        });
+        // Glide decodes off the main thread at view size, caches, and cancels recycled rows.
+        Glide.with(holder.imageView).load(screenshot.file).into(holder.imageView);
 
         holder.deleteButton.setOnClickListener(v -> {
             if (listener != null) {
@@ -101,12 +79,6 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
     @Override
     public int getItemCount() {
         return screenshots == null ? 0 : screenshots.size();
-    }
-
-    public void shutdown() {
-        if (imageLoaderExecutor != null && !imageLoaderExecutor.isShutdown()) {
-            imageLoaderExecutor.shutdown();
-        }
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {

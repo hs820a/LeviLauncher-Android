@@ -65,6 +65,13 @@ static def getVersionCodeByTimestamp() {
     return diff.toInteger()
 }
 
+// The Discord SDK is a private download; without it a no-op stand-in is built.
+def hasDiscordSdk = file('libs/discord_partner_sdk.aar').exists()
+
+// CI writes a placeholder Firebase config when no secret is set; skip uploads for it.
+def googleServicesFile = file('google-services.json')
+def placeholderFirebase = googleServicesFile.exists() && googleServicesFile.text.contains('ci-placeholder')
+
 def gxcoreBundle = providers.gradleProperty('levi.gxcoreBundle')
         .orElse(providers.environmentVariable('LEVI_GXCORE_BUNDLE'))
 def stagedJniLibraries = layout.buildDirectory.dir('generated/launcher-jni')
@@ -107,6 +114,9 @@ android {
         externalNativeBuild {
             cmake {
                 arguments "-DANDROID_STL=c++_shared"
+                if (!hasDiscordSdk) {
+                    arguments "-DLEVI_DISCORD_STUB=ON"
+                }
             }
         }
     }
@@ -123,6 +133,9 @@ android {
     sourceSets {
         main {
             assets.srcDirs += rootProject.file('resources')
+            if (!hasDiscordSdk) {
+                java.srcDirs += 'src/noDiscord/java'
+            }
             if (gxcoreBundle.isPresent()) {
                 jniLibs.setSrcDirs([stagedJniLibraries])
             }
@@ -134,7 +147,7 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
-                mappingFileUploadEnabled true
+                mappingFileUploadEnabled !placeholderFirebase
                 nativeSymbolUploadEnabled true
             }
             ndk {
@@ -148,7 +161,7 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
-                mappingFileUploadEnabled true
+                mappingFileUploadEnabled !placeholderFirebase
                 nativeSymbolUploadEnabled true
             }
             ndk {
@@ -167,7 +180,7 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
-                mappingFileUploadEnabled true
+                mappingFileUploadEnabled !placeholderFirebase
                 nativeSymbolUploadEnabled true
             }
             resValue "string", "app_name", "LeviLauncher Beta"
@@ -214,7 +227,9 @@ android {
 }
 
 dependencies {
-    implementation files('libs/discord_partner_sdk.aar')
+    if (hasDiscordSdk) {
+        implementation files('libs/discord_partner_sdk.aar')
+    }
     implementation project(':minecraft')
     implementation project(':pojav_controls')
     implementation libs.commonmark

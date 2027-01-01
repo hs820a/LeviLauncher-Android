@@ -1,0 +1,3 @@
+# Ak7 - Sa7 File&Code (c) 2026
+Lorg/levimc/launcher/**;
+HSPLorg/levimc/launcher/**;->**(**)**

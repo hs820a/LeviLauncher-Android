@@ -193,7 +193,9 @@ public class GithubReleaseUpdater {
                 InputStream is = null;
                 FileOutputStream fos = null;
                 try {
-                    byte[] buf = new byte[4096];
+                    // Never save an HTTP error page as the update APK.
+                    if (!response.isSuccessful()) throw new IOException("HTTP " + response.code());
+                    byte[] buf = new byte[32 * 1024];
                     int len;
                     long downloaded = 0;
                     long total = response.body().contentLength();
