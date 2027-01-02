@@ -70,6 +70,7 @@ jobs:
             cp "$RUNNER_TEMP/discord-sdk" "$AAR"
           fi
           unzip -Z1 "$AAR" > "$RUNNER_TEMP/aar-list.txt" || { echo "::error::$NAME does not contain a readable AAR."; exit 1; }
+          echo "::notice::AAR sha256 $(sha256sum "$AAR" | cut -c1-64); contents: $(tr '\n' ' ' < "$RUNNER_TEMP/aar-list.txt" | head -c 900)"
           for f in classes.jar jni/arm64-v8a/libdiscord_partner_sdk.so; do
             grep -qx "$f" "$RUNNER_TEMP/aar-list.txt" || { echo "::error::$NAME is not the Android Discord SDK ($f is missing)."; exit 1; }
           done
