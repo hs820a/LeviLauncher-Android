@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * Sets up a modpack as lip does (lip-install(1), "Setting up"): a new instance of the game it runs on (downloaded
  * from Google Play unless it is downloaded already), then LeviLamina (only when the modpack depends on it) and the
  * modpack installed on it. Used for a
- * catalogue modpack (InstallDialog) and for a modpack file imported (ModpackImport).
+ * modpack file imported (ModpackImport).
  */
 final class ModpackFlow {
     static final List<String> METHODS = Arrays.asList("Install", "Update");

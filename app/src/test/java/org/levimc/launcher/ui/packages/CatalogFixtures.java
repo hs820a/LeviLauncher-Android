@@ -11,6 +11,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 final class CatalogFixtures {
+    static final String RID = "android-arm64";
+
     private CatalogFixtures() {
     }
 
@@ -32,7 +34,7 @@ final class CatalogFixtures {
     }
 
     static CatalogModels.Pkg pkg(String name) {
-        CatalogModels.Pkg p = Catalog.Index.parsePackage(CatalogModels.Detail.parse(text(name)), VersionGroupingTest.RID);
+        CatalogModels.Pkg p = Catalog.Index.parsePackage(CatalogModels.Detail.parse(text(name)), RID);
         if (p == null) {
             throw new IllegalStateException(name + " has no client variant");
         }
