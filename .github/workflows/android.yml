@@ -259,7 +259,9 @@ jobs:
           echo "::notice::APK verified (libraries, baseline profile, signing key). $BADGING"
 
       - name: App Unit Tests
-        run: ./gradlew :app:testDebugUnitTest
+        run: |
+          set -o pipefail
+          ./gradlew :app:testDebugUnitTest 2>&1 | tee "$RUNNER_TEMP/test.log"
 
       - name: Report failed tests
         if: failure()
@@ -272,6 +274,9 @@ jobs:
                       message = (bad.get("message") or "").replace("%", "%25").replace("\r", " ").replace("\n", " ")
                       print(f"::error::{case.get('classname')}.{case.get('name')}: {message[:300]}")
           PY
+          # compile errors leave no test results: take them from the Gradle log
+          awk '/(error:|^e: )/{n=4} n>0{printf "%s  ", $0; if (--n==0) print ""}' "$RUNNER_TEMP/test.log" \
+            | head -n 8 | sed 's/%/%25/g; s/^/::error::/'
 
       - name: Upload Debug APK
         if: ${{ !cancelled() && hashFiles('app/build/outputs/apk/debug/*.apk') != '' }}
