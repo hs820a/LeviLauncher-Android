@@ -285,29 +285,32 @@ jobs:
           name: LeviLauncher-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
+      # Written through the API: the checkout is dirty after a build, so git cannot rebase it.
       - name: Record the signing key
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
+          GH_TOKEN: ${{ github.token }}
           SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
         run: |
           set -euo pipefail
-          mkdir -p ci
-          [ -f ci/ak7-signing.sha256 ] || echo "$AK7_CERT_SHA256" > ci/ak7-signing.sha256
-          if [ ! -f ci/ak7-signing.keystore.enc ]; then
-            if [ "${#SIGNING_PASSPHRASE}" -ge 20 ]; then
-              openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -salt -pass env:SIGNING_PASSPHRASE \
-                -in "$ANDROID_USER_HOME/debug.keystore" -out ci/ak7-signing.keystore.enc
-            else
-              echo "::warning::The signing key lives only in the Actions cache. Add the secret SIGNING_PASSPHRASE (20+ characters) and run this workflow to back it up."
+          add_file() { # path local-file message; does nothing when the path already exists
+            if gh api "repos/$GITHUB_REPOSITORY/contents/$1?ref=$GITHUB_REF_NAME" > /dev/null 2>&1; then return 0; fi
+            if ! OUT=$(gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$1" -f message="$3" \
+                -f branch="$GITHUB_REF_NAME" -f content="$(base64 -w0 "$2")" 2>&1); then
+              echo "::error::Could not save $1: $(echo "$OUT" | tr '\n' ' ' | head -c 300)"
+              return 1
             fi
+          }
+          echo "$AK7_CERT_SHA256" > "$RUNNER_TEMP/ak7-signing.sha256"
+          add_file ci/ak7-signing.sha256 "$RUNNER_TEMP/ak7-signing.sha256" "ci: record the signing key"
+          if [ -f ci/ak7-signing.keystore.enc ]; then exit 0; fi
+          if [ "${#SIGNING_PASSPHRASE}" -lt 20 ]; then
+            echo "::warning::The signing key lives only in the Actions cache. Add the secret SIGNING_PASSPHRASE (20+ characters) and run this workflow to back it up."
+            exit 0
           fi
-          git add ci
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "ci: record the signing key"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -salt -pass env:SIGNING_PASSPHRASE \
+            -in "$ANDROID_USER_HOME/debug.keystore" -out "$RUNNER_TEMP/ak7-signing.keystore.enc"
+          add_file ci/ak7-signing.keystore.enc "$RUNNER_TEMP/ak7-signing.keystore.enc" "ci: back up the signing key (encrypted)"
 
       # The in-app updater reads the latest release of this repository.
       - name: Publish the update
