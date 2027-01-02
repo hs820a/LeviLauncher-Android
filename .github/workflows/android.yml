@@ -41,31 +41,39 @@ jobs:
           fetch-depth: 0
           submodules: "recursive"
 
-      - name: Download Discord Social SDK
+      # The SDK is not public. Attach its zip or AAR to a DRAFT release of this repository and
+      # never publish that draft: only people who can push here can see drafts.
+      - name: Get the Discord Social SDK
         env:
-          GH_TOKEN: ${{ secrets.DISCORD_SDK_TOKEN }}
-          DISCORD_SDK_REPOSITORY: ${{ vars.DISCORD_SDK_REPOSITORY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-
-          if [ -z "${GH_TOKEN:-}" ] || [ -z "${DISCORD_SDK_REPOSITORY:-}" ]; then
-            echo "::warning::No Discord SDK configured; building with the stand-in (Rich Presence disabled)."
+          FOUND=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            -q '.[] | select(.draft) | .assets[] | select(.name | test("discord.*[.](aar|zip)$"; "i")) | .url + " " + .name' \
+            | sed -n 1p)
+          if [ -z "$FOUND" ]; then
+            echo "::warning::No Discord SDK in a draft release; building with the stand-in (Rich Presence OFF)."
             exit 0
           fi
-
+          URL=${FOUND%% *}
+          NAME=${FOUND#* }
+          gh api -H "Accept: application/octet-stream" "$URL" > "$RUNNER_TEMP/discord-sdk"
           mkdir -p app/libs
-          gh release download 'discord-sdk-1.10.19337' \
-            --repo "$DISCORD_SDK_REPOSITORY" \
-            --pattern 'discord_partner_sdk.aar' \
-            --dir app/libs \
-            --clobber
-
-          if ! printf '%s  %s\n' \
-            'b1b2491f1e1848c79fd6f1986d5aa1e0c8019e88a6e62c7be06b89e8e4870933' \
-            'app/libs/discord_partner_sdk.aar' | sha256sum --check --status; then
-            echo "::error::The Discord SDK AAR does not match the pinned 1.10.19337 build."
-            exit 1
+          AAR=app/libs/discord_partner_sdk.aar
+          if [[ "${NAME,,}" == *.zip ]]; then
+            unzip -Z1 "$RUNNER_TEMP/discord-sdk" > "$RUNNER_TEMP/discord-list.txt" \
+              || { echo "::error::$NAME is damaged or not a zip file. Attach it again."; exit 1; }
+            ENTRY=$(grep -E '(^|/)lib/release/discord_partner_sdk[.]aar$' "$RUNNER_TEMP/discord-list.txt" | sed -n 1p || true)
+            [ -n "$ENTRY" ] || { echo "::error::$NAME has no lib/release/discord_partner_sdk.aar. Download the Discord Social SDK zip for C++."; exit 1; }
+            unzip -p "$RUNNER_TEMP/discord-sdk" "$ENTRY" > "$AAR"
+          else
+            cp "$RUNNER_TEMP/discord-sdk" "$AAR"
           fi
+          unzip -Z1 "$AAR" > "$RUNNER_TEMP/aar-list.txt" || { echo "::error::$NAME does not contain a readable AAR."; exit 1; }
+          for f in classes.jar jni/arm64-v8a/libdiscord_partner_sdk.so; do
+            grep -qx "$f" "$RUNNER_TEMP/aar-list.txt" || { echo "::error::$NAME is not the Android Discord SDK ($f is missing)."; exit 1; }
+          done
+          echo "::notice::Discord Social SDK taken from $NAME (sha256 $(sha256sum "$AAR" | cut -c1-64))."
 
       - name: Prepare google-services.json
         env:
@@ -257,6 +265,17 @@ jobs:
           BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$APK" | grep -m1 '^package:')
           echo "$BADGING" | grep -q "name='org.levimc.launcher'" || { echo "::error::Unexpected package. $BADGING"; exit 1; }
           echo "::notice::APK verified (libraries, baseline profile, signing key). $BADGING"
+          # The game library must find every Discord function it calls, or the game cannot start.
+          unzip -o -q "$APK" lib/arm64-v8a/libgxcore.so lib/arm64-v8a/libdiscord_partner_sdk.so -d "$RUNNER_TEMP/so"
+          readelf -W --dyn-syms "$RUNNER_TEMP/so/lib/arm64-v8a/libgxcore.so" \
+            | awk '$7=="UND" && $8 ~ /^Discord_/ {sub(/@.*/, "", $8); print $8}' | sort -u > "$RUNNER_TEMP/need.txt"
+          readelf -W --dyn-syms "$RUNNER_TEMP/so/lib/arm64-v8a/libdiscord_partner_sdk.so" \
+            | awk '$7!="UND" && $8 ~ /^Discord_/ {sub(/@.*/, "", $8); print $8}' | sort -u > "$RUNNER_TEMP/have.txt"
+          NEED=$(wc -l < "$RUNNER_TEMP/need.txt")
+          MISSING=$(comm -23 "$RUNNER_TEMP/need.txt" "$RUNNER_TEMP/have.txt" | wc -l)
+          [ "$NEED" -gt 0 ] && [ "$MISSING" -eq 0 ] || { echo "::error::Discord library lacks $MISSING of $NEED functions the game needs."; exit 1; }
+          if [ -f app/libs/discord_partner_sdk.aar ]; then KIND="official SDK, Rich Presence ON"; else KIND="stand-in, Rich Presence OFF"; fi
+          echo "::notice::Discord: $KIND ($NEED functions present)."
 
       - name: App Unit Tests
         run: |
